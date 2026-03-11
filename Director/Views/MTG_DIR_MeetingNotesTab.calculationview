@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_DIR_MeetingNotesTab" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="CUBE" schemaVersion="2.3" defaultClient="$$client$$" visibility="reportingEnabled" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_MeetingNotesTab"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="NOTID" datatype="INTEGER"/>
+    
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="NOTEBYID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="NOTESBY" datatype="NVARCHAR" length="300"/>
+      <viewAttribute id="SUBDT" datatype="DATE"/>
+      <viewAttribute id="SNDTO" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="NOTDS" datatype="NVARCHAR" length="5000"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = SELECT NTE.NOTID,NTE.METID,NTE.NOTBY AS NOTEBYID,EMP.EMPNM AS NOTESBY,NTE.SUBDT,NTE.SNDTO,NTE.NOTDS
+             FROM &quot;ARBDR&quot;.&quot;MTG_T_NOTES&quot; NTE
+             LEFT JOIN  &quot;ARBDR&quot;.&quot;M_EMPDT&quot; EMP ON  NTE.NOTBY = EMP.USRID AND EMP.ISDEL='0'
+             WHERE NTE.ISDEL = '0';
+            
+
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METID" order="2" semanticType="empty">
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="NOTEBYID" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="NOTEBYID"/>
+    </attribute>
+    <attribute id="NOTESBY" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="NOTESBY"/>
+    </attribute>
+    <attribute id="SUBDT" order="5" semanticType="empty">
+      <keyMapping columnObjectName="Script_View" columnName="SUBDT"/>
+    </attribute>
+    <attribute id="SNDTO" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="SNDTO"/>
+    </attribute>
+    <attribute id="NOTDS" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="NOTDS"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="NOTID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="NOTID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+  <localDimensions/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

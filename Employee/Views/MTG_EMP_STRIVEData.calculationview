@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_EMP_STRIVEData" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_STRIVEData"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="ID" datatype="INTEGER"/>
+      <viewAttribute id="NAME" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="LOCATION" datatype="SMALLINT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = SELECT INCID AS ID, INCNM AS NAME, INCLC AS LOCATION
+            FROM &quot;ARBDR&quot;.&quot;INC_T_INCDT&quot; WHERE ISAVE = '0' AND ISDEL = '0'
+            UNION ALL
+            SELECT MOCPK, MOCNM, LOCNM 
+            FROM &quot;ARBDR&quot;.&quot;RSM_T_MOCEX&quot; WHERE ISAVE = '0' AND ISDEL = '0' AND STTUS = 144; --approved status
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="ID" order="1">
+      <keyMapping columnObjectName="Script_View" columnName="ID"/>
+    </attribute>
+    <attribute id="NAME" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="NAME"/>
+    </attribute>
+    <attribute id="LOCATION" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="LOCATION"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

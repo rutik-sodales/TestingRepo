@@ -1,0 +1,41 @@
+/************************************* Project : Corrective Action ******************************************/
+/* Developer Name 			  	:  Nikita K         								            */
+/* Date      					: 07/01/2026	                                                            */
+/* Application Name             : Corrective Actions - meeting                                                        */
+/* Procedure Name 				: prUpdateCloseFollowUpMeetingCA.hdbprocedure	            		                */
+/************************************************************************************************************/
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateCloseFollowUpMeetingCA" ( 
+    IN ACTID INTEGER,               -- Corrective Action Id
+    IN METID INTEGER,               -- Meeting Id
+    IN CFNOT NVARCHAR(5000),        -- Close / Follow up note
+    IN RCFLG INTEGER                -- Flag (Reject = 1 / Close = 2 / Otherwise = -1 )
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA ARBDR
+   AS
+BEGIN
+    DECLARE CASTATUS INTEGER ;
+    
+    SELECT STATS INTO CASTATUS FROM "ARBDR"."MTG_T_CACTN"  WHERE  ACTID=:ACTID AND ISDEL='0' AND METID=:METID;  
+    
+    IF CASTATUS = 27 THEN
+    
+        IF :RCFLG = 1 THEN 
+        
+            UPDATE "ARBDR"."MTG_T_CACTN" 
+            SET CFNOT=:CFNOT, STATS = 26, RCFLG=:RCFLG, CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME 
+            WHERE ACTID=:ACTID AND ISDEL='0' AND METID=:METID; 
+            
+        ELSEIF :RCFLG = 2 THEN
+        
+            UPDATE "ARBDR"."MTG_T_CACTN" 
+            SET CFNOT=:CFNOT, STATS = 29, RCFLG=:RCFLG, CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME 
+            WHERE ACTID=:ACTID AND ISDEL='0' AND METID=:METID;   
+            
+        END IF; 
+        
+    END IF;
+END
+

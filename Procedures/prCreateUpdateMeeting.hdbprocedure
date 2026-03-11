@@ -1,0 +1,80 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	: Nikita K								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prCreateUpdateMeeting.hdbprocedure	                    */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateUpdateMeeting" ( 
+    IN  METID	INTEGER	,           -- Meeting Unique Id(Primary Key)',
+    IN 	ISAVE	NVARCHAR(1),	    -- Save Draft('0'=Submit/'1'=Draft)',
+    IN 	METYP	SMALLINT,	        -- Meeting Type',
+    IN 	MTLOC	INTEGER	,           -- Meeting Location',
+    IN 	MTGRP	NVARCHAR(50),	    -- Meeting Group',
+    IN 	ASNLC	NVARCHAR(30),	    -- Assigned Location',
+    IN 	METTL	NVARCHAR(200),	    -- Meeting Title',
+    IN 	MTSDT	DATE,	            -- Meeting Start Date',
+    IN 	MTSTM	TIME,	            -- Meeting Start Time',
+    IN 	MTEDT	DATE,	            -- Meeting End Date',
+    IN 	MTETM	TIME,	            -- Meeting End Time',
+    IN 	ISPER	SMALLINT,	        -- Is Meeting Chairman an Internal or External Person?',
+    IN 	ATTEI	SMALLINT,	        -- Are Attendees Internal or External Persons?',
+    IN 	MTAGD	NVARCHAR(5000),	    -- Meeting Agenda',
+    IN 	MTMIT	NVARCHAR(5000),	    -- Meeting Minutes',
+    IN 	MTSTS	SMALLINT,	        -- Meeting Status',
+    IN 	STRIV	NVARCHAR(500),	    -- Linked Strive Reports',
+    IN 	CMNID	NVARCHAR(30),	    -- Meeting Chairman ID',
+    IN 	CMNNM	NVARCHAR(200),	    -- Meeting Chairman Name',
+    IN 	CMEML	NVARCHAR(100),	    -- Meeting Chairman Email',
+    IN 	CMPOS	NVARCHAR(300),	    -- Meeting Chairman Position',
+    IN 	CMSGN	CLOB,	            -- Meeting Chairman Signature',
+    IN 	SUBDT	DATE,	            -- Submit Date',
+    IN 	SUBTM	TIME,	            -- Submit Time');
+    IN  CMCMP   NVARCHAR(200),      -- Chairman Company Name
+  OUT  OMETID  INTEGER              -- OUT MEETING id
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+
+    IF :METID = 0 THEN
+
+        DECLARE COLUMN_ID INTEGER;
+        DECLARE QU NVARCHAR(150);
+        DECLARE SEQ NVARCHAR(100);
+
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_METDT" (
+            METYP, MTLOC, MTGRP, ASNLC, METTL, MTSDT, MTSTM, MTEDT, MTETM, ISPER, 
+            ATTEI, MTAGD, MTMIT, MTSTS, STRIV, CMNID, CMNNM, CMEML, CMPOS, CMSGN,
+            ISAVE, ISDEL, CRTBY, CRTDT, CRTTM, SUBDT, SUBTM, CMCMP )
+        VALUES (
+            METYP, MTLOC, MTGRP, ASNLC, METTL, MTSDT, MTSTM, MTEDT, MTETM, ISPER, 
+            ATTEI, MTAGD, MTMIT, MTSTS, STRIV, CMNID, CMNNM, CMEML, CMPOS, CMSGN,
+            ISAVE, 0, SESSION_USER, CURRENT_DATE, CURRENT_TIME, SUBDT, SUBTM, CMCMP ); 
+
+        -- Get sequence name for OMETID
+        SELECT '"_SYS_SEQUENCE_' || COLUMN_ID || '_#0_#"'
+            INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME = 'MTG_T_METDT' AND SCHEMA_NAME = 'ARBDR' AND COLUMN_NAME = 'METID';
+            QU := 'SELECT ' || SEQ || '.CURRVAL FROM DUMMY';
+        EXECUTE IMMEDIATE QU INTO OMETID;
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_METDT" SET  
+            METYP=:METYP, MTLOC=:MTLOC, MTGRP=:MTGRP, ASNLC=:ASNLC, METTL=:METTL, MTSDT=:MTSDT,  
+            MTSTM=:MTSTM, MTEDT=:MTEDT, MTETM=:MTETM, ISPER=:ISPER, ATTEI=:ATTEI, MTAGD=:MTAGD, MTMIT=:MTMIT,  
+            MTSTS=:MTSTS, STRIV=:STRIV, CMNID=:CMNID, CMNNM=:CMNNM, CMEML=:CMEML, CMPOS=:CMPOS, CMSGN=:CMSGN,  
+            ISAVE=:ISAVE, SUBDT=:SUBDT, SUBTM=:SUBTM, CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME,
+            CMCMP=:CMCMP
+        WHERE METID = :METID AND ISDEL = '0';
+        
+        OMETID:=:METID;
+
+    END IF;
+    
+    -- soft deleting INC/MOC for this : 
+    UPDATE "ARBDR"."MTG_T_STRVE" SET ISDEL = '1' WHERE METID=:METID;
+   
+END

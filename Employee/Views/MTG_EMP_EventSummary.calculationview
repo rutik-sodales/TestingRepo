@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_EMP_EventSummary" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_EventSummary"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="SMRID" datatype="BIGINT"/>
+      <viewAttribute id="METID" datatype="BIGINT"/>
+      <viewAttribute id="TABNM" datatype="NVARCHAR" length="500"/>
+      <viewAttribute id="UDATE" datatype="DATE"/>
+      <viewAttribute id="UPDBY" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="DESCR" datatype="NVARCHAR" length="5000"/>
+      <viewAttribute id="ATTNM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="NOTES" datatype="NVARCHAR" length="5000"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = SELECT EVN.SMRID,EVN.METID, EVN.TABNM,EVN.CRTDT UDATE,EMP.EMPNM UPDBY,EVN.DESCR, ATC.ATTNM, EVN.NOTES
+            FROM &quot;ARBDR&quot;.&quot;MTG_T_EVNSM&quot; EVN
+            INNER JOIN &quot;ARBDR&quot;.&quot;MTG_T_METDT&quot; AS MET ON MET.METID = EVN.METID AND MET.ISDEL = '0' AND MET.ISAVE = '0'
+            LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot; AS EMP ON LOWER(EMP.USRID) = LOWER(EVN.CRTBY) AND EMP.ISDEL = '0'
+            LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_T_ATACH&quot; AS ATC ON ATC.CSUMID = EVN.SMRID AND ATC.ISDEL = '0'
+            WHERE EVN.ISDEL = '0';
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="SMRID" order="1">
+      <descriptions defaultDescription="SMRID"/>
+      <keyMapping columnObjectName="Script_View" columnName="SMRID"/>
+    </attribute>
+    <attribute id="METID" order="2">
+      <descriptions defaultDescription="METID"/>
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="TABNM" order="3">
+      <descriptions defaultDescription="TABNM"/>
+      <keyMapping columnObjectName="Script_View" columnName="TABNM"/>
+    </attribute>
+    <attribute id="UDATE" order="4">
+      <descriptions defaultDescription="CRTDT"/>
+      <keyMapping columnObjectName="Script_View" columnName="UDATE"/>
+    </attribute>
+    <attribute id="UPDBY" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="UPDBY"/>
+    </attribute>
+    <attribute id="DESCR" order="6">
+      <descriptions defaultDescription="DESCR"/>
+      <keyMapping columnObjectName="Script_View" columnName="DESCR"/>
+    </attribute>
+    <attribute id="ATTNM" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="ATTNM"/>
+    </attribute>
+    <attribute id="NOTES" order="8">
+      <descriptions defaultDescription="NOTES"/>
+      <keyMapping columnObjectName="Script_View" columnName="NOTES"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

@@ -1,0 +1,78 @@
+
+/************************************* Project : Risk Management *********************************/
+/* Developer Name 			  	: praveen vishwakarma 							                 */
+/* DATE,                		: 12/12/2025	                                                 */
+/* Application Name             : Meeting                                                        */
+/* Procedure Name 				: prUpdateDeleteMeeting                                          */
+/*************************************************************************************************/  
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateDeleteMeeting" (
+    
+    IN    UNIQUEID          INTEGER,                -- Unique Id  
+    IN    DELETETYPE        NVARCHAR(100)           -- Delete Type   
+)
+    LANGUAGE SQLSCRIPT 
+    SQL SECURITY INVOKER 
+    DEFAULT SCHEMA "ARBDR"
+    AS
+BEGIN
+
+
+-- Delete Draft
+    IF :DELETETYPE = 'IsDrafted' THEN
+        UPDATE "ARBDR"."MTG_T_METDT" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+        WHERE METID=:UNIQUEID;
+ 
+-- Delete Attendee   
+    ELSEIF :DELETETYPE = 'Attendee' THEN
+            UPDATE "ARBDR"."MTG_T_PERDT" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE MTPID=:UNIQUEID;   
+
+-- Delete Subsequent   
+    ELSEIF :DELETETYPE = 'Subsequent' THEN
+            UPDATE "ARBDR"."MTG_T_PERDT" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE MTPID=:UNIQUEID;              
+            
+-- Delete Notes   
+    ELSEIF :DELETETYPE = 'Notes' THEN
+            UPDATE "ARBDR"."MTG_T_NOTES" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE NOTID=:UNIQUEID;
+
+-- Delete Notes Send To            
+    ELSEIF :DELETETYPE = 'NotesSendTo' THEN
+            UPDATE "ARBDR"."MTG_T_NTSND" 
+            SET ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE NTSID = :UNIQUEID;
+            
+-- Delete Corrective Action   
+    ELSEIF :DELETETYPE = 'CAction' THEN
+            UPDATE "ARBDR"."MTG_T_CACTN" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE ACTID=:UNIQUEID;      
+
+      
+-- Delete Attachment (Single doc)
+     ELSEIF :DELETETYPE = 'Attachment' THEN
+            UPDATE "ARBDR"."MTG_T_ATACH" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE ATTID=:UNIQUEID; 
+
+-- Delete Attachment tab
+     ELSEIF :DELETETYPE = 'AttachmentTB' THEN
+            UPDATE "ARBDR"."MTG_T_MATCH" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE MATID=:UNIQUEID; 
+            
+            UPDATE "ARBDR"."MTG_T_ATACH" SET 
+            ISDEL='1',CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+            WHERE MATID=:UNIQUEID; 
+            
+    END IF;
+    
+END
+
+

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_M_GroupData" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="RSM_M_GroupData"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="GRPID" datatype="INTEGER"/>
+      <viewAttribute id="UNQID" datatype="INTEGER"/>
+      <viewAttribute id="GRPNM" datatype="NVARCHAR" length="250"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = SELECT GRPID,UNQID,GRPNM 
+             FROM &quot;ARBDR&quot;.&quot;RSM_M_GROUP&quot; 
+             WHERE ISDEL = 0; 
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="GRPID" order="1">
+      <keyMapping columnObjectName="Script_View" columnName="GRPID"/>
+    </attribute>
+    <attribute id="UNQID" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="UNQID"/>
+    </attribute>
+    <attribute id="GRPNM" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="GRPNM"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

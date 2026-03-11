@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_EMP_CorrectiveAction" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_CorrectiveAction"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="ACTID" datatype="INTEGER"/>
+    
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="SVRTY" datatype="INTEGER"/>
+      <viewAttribute id="LGRP" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="LOCTN" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="ACRBY" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="ACRDT" datatype="DATE"/>
+      <viewAttribute id="DUEDT" datatype="DATE"/>
+      <viewAttribute id="ATOID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="ACTRQ" datatype="NVARCHAR" length="5000"/>
+      <viewAttribute id="STATS" datatype="INTEGER"/>
+      <viewAttribute id="SVRTY_TXT" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="STATS_TXT" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="ACRBY_NM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="ATOID_NM" datatype="NVARCHAR" length="200"/>
+    
+      <viewAttribute id="RVAID" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="RVANM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="CFNOT" datatype="NVARCHAR" length="5000"/>
+    
+      <viewAttribute id="RVNOT" datatype="NVARCHAR" length="5000"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+        SELECT  T.ACTID, T.METID, T.SVRTY, T.LGRP, T.LOCTN, T.ACRBY, T.ACRDT, T.DUEDT, T.ATOID, T.ACTRQ, T.STATS,
+            M1.VALUE AS SVRTY_TXT, M2.VALUE AS STATS_TXT, M3.EMPNM AS ACRBY_NM, M4.EMPNM AS ATOID_NM,T.RVAID , M5.EMPNM AS RVANM,
+            T.CFNOT,T.RVNOT
+        FROM &quot;ARBDR&quot;.&quot;MTG_T_CACTN&quot; T
+        LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M1 ON T.SVRTY = M1.SEQID AND M1.ISDEL = '0'
+        LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M2 ON T.STATS = M2.SEQID AND M2.ISDEL = '0'
+        LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot;     M3 ON LOWER( T.ACRBY ) = LOWER( M3.EMPID ) AND M3.ISDEL = '0'
+        LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot;     M4 ON LOWER( T.ATOID ) = LOWER( M4.EMPID ) AND M4.ISDEL = '0'
+        LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot;     M5 ON LOWER( T.RVAID)  = LOWER( M5.EMPID)  AND M5.ISDEL = '0'
+        WHERE T.ISDEL = '0';
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METID" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="SVRTY" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="SVRTY"/>
+    </attribute>
+    <attribute id="LGRP" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="LGRP"/>
+    </attribute>
+    <attribute id="LOCTN" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="LOCTN"/>
+    </attribute>
+    <attribute id="ACRBY" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="ACRBY"/>
+    </attribute>
+    <attribute id="ACRDT" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="ACRDT"/>
+    </attribute>
+    <attribute id="DUEDT" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="DUEDT"/>
+    </attribute>
+    <attribute id="ATOID" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="ATOID"/>
+    </attribute>
+    <attribute id="ACTRQ" order="10">
+      <keyMapping columnObjectName="Script_View" columnName="ACTRQ"/>
+    </attribute>
+    <attribute id="STATS" order="11">
+      <keyMapping columnObjectName="Script_View" columnName="STATS"/>
+    </attribute>
+    <attribute id="SVRTY_TXT" order="12">
+      <keyMapping columnObjectName="Script_View" columnName="SVRTY_TXT"/>
+    </attribute>
+    <attribute id="STATS_TXT" order="13">
+      <keyMapping columnObjectName="Script_View" columnName="STATS_TXT"/>
+    </attribute>
+    <attribute id="ACRBY_NM" order="14">
+      <keyMapping columnObjectName="Script_View" columnName="ACRBY_NM"/>
+    </attribute>
+    <attribute id="ATOID_NM" order="15">
+      <keyMapping columnObjectName="Script_View" columnName="ATOID_NM"/>
+    </attribute>
+  
+    <attribute id="RVAID" order="16">
+  
+      <keyMapping columnObjectName="Script_View" columnName="RVAID"/>
+  
+    </attribute>
+    <attribute id="RVANM" order="17">
+      <keyMapping columnObjectName="Script_View" columnName="RVANM"/>
+    </attribute>
+    <attribute id="CFNOT" order="18">
+      <keyMapping columnObjectName="Script_View" columnName="CFNOT"/>
+    </attribute>
+  
+    <attribute id="RVNOT" order="19">
+      <keyMapping columnObjectName="Script_View" columnName="RVNOT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="ACTID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="ACTID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

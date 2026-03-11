@@ -1,0 +1,21 @@
+/************************************* Project : Meeting *******************************************/
+/* Developer Name 			  	:  Nikita K							                       */
+/* Date      					: 09/12/2025	                                                   */
+/* Application Name             : Update Meeting Number                                            */
+/* Procedure Name 				: prUpdateMeetingNumber.hdbprocedure                               */
+/***************************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateMeetingNumber" (
+    
+    IN METID INTEGER,           -- Meeting Id
+    IN METNM NVARCHAR(30)       -- Meeting logged number
+    
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+   AS
+BEGIN
+   -- Update data into Meeting table
+   UPDATE "ARBDR"."MTG_T_METDT" SET METNM = :METNM WHERE METID = :METID AND ISDEL = '0';
+   
+END   

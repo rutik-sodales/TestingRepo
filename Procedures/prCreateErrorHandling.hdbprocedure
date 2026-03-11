@@ -1,0 +1,29 @@
+/******************************* Project : ADC Meeting *******************************************/
+/* Developer Name 			  	:  Nikita K										             */
+/* Date      					: 08/12/2025	                                                 */
+/* Application Name             : Common                                                         */
+/* Procedure Name 				: prCreateErrorHandling.hdbprocedure			                 */
+/*************************************************************************************************/  
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateErrorHandling" (
+    
+    IN	APPNM	NVARCHAR(50),	-- Application name
+    IN	SRVNM	NVARCHAR(250),	-- Service name
+    IN	PLOAD	CLOB,		    -- Payload
+    IN	ERTXT	CLOB,		    -- Error text
+    IN  CLFRM   NVARCHAR(5),    -- Service Function Called From UI/DB
+    IN  FKYID   BIGINT          -- Foreign key id
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA ARBDR
+   AS
+BEGIN
+   
+    -- Insert Data Into Error Log Table
+    INSERT INTO "ARBDR"."MTG_T_ERLOG" 
+        ( APPNM, SRVNM, PLOAD, ERTXT, USRID, ISDEL, CRTBY, CRTDT, CRTTM, CLFRM, FKYID) 
+    VALUES
+        ( APPNM, SRVNM, PLOAD, ERTXT, SESSION_USER, '0', SESSION_USER, CURRENT_DATE, CURRENT_TIME, CLFRM, FKYID);
+   
+END

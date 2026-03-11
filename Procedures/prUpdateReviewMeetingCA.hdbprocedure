@@ -1,0 +1,31 @@
+/************************************* Project : Corrective Action ******************************************/
+/* Developer Name 			  	:  Nikita K         								            */
+/* Date      					: 05/01/2026	                                                            */
+/* Application Name             : Corrective Actions  - Meeting                                                      */
+/* Procedure Name 				: prUpdateReviewMeetingCA.hdbprocedure	            		                */
+/************************************************************************************************************/
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateReviewMeetingCA"  (
+    
+    IN ACTID INTEGER,        -- Corrective Action Id
+    IN METID INTEGER,        -- Meeting Id
+    IN RVAID NVARCHAR(30),    -- Reviewer Assign ID
+    IN RVNOT NVARCHAR(5000)   -- Reviewer Note
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+   --READS SQL DATA 
+   AS
+BEGIN
+    DECLARE CASTATUS INTEGER ;
+    SELECT STATS INTO CASTATUS FROM "ARBDR"."MTG_T_CACTN"  WHERE  ACTID=:ACTID AND ISDEL='0' AND METID=:METID;  
+    
+    IF CASTATUS = 26 OR CASTATUS = 27 THEN
+    
+     UPDATE "ARBDR"."MTG_T_CACTN" 
+     SET RVAID=:RVAID,STATS = 27,RVNOT=:RVNOT,CHNBY=SESSION_USER,CHNDT=CURRENT_DATE,CHNTM=CURRENT_TIME 
+     WHERE ACTID=:ACTID AND ISDEL='0' AND METID=:METID; 
+     
+END IF;
+END

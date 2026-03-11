@@ -1,0 +1,306 @@
+
+service {
+//***************************************************************** Master View ***************************************************//
+    // Master Data
+    "ARBDR.MTG.Views::MTG_M_MasterDataList" as "uauxw2u202iqu0lb"
+    key("MDTID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+
+    // Employee List
+    "ARBDR.MTG.Views::MTG_M_EmployeeInfo" as "vEOMXke8W3XrPNPy"
+    key("EMPID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+
+    // Session User Data
+    "ARBDR.MTG.Views::MTG_M_LoggedInUser" as "qfllxbGnRXlizI3G"
+    key("EMPID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+
+    // Chairman List Data
+    "ARBDR.MTG.Views::MTG_M_ChairmenList" as "EC1ex518707O7Kax"
+    key("EMPID")
+    create forbidden
+    update forbidden  
+    delete forbidden;    
+
+
+    // Common Location Details & respective group 
+    "ARBDR.MTG.Views::MTG_M_LocationDetails" as "pthnpn2cmyyixnqm" 
+    key("UNQID") 
+    create forbidden 
+    update forbidden 
+    delete forbidden; 
+
+    // All Groups Details
+    "ARBDR.MTG.Views::MTG_M_GroupData" as "qZ9n7e7W4PyMOVGx" 
+    key("UNQID") 
+    create forbidden 
+    update forbidden 
+    delete forbidden;
+
+//***************************************************************** Get View ******************************************************//
+    // Load Draft Data
+    "ARBDR.MTG.Director.Views::MTG_DIR_LoadDraft" as "tXShuaUlvLxpJm2d"
+    key("METID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+
+    // Landing Page Data
+    "ARBDR.MTG.Director.Views::MTG_DIR_LandingPage" as "DPw0ccg6fblWNmhZ"
+    key("METID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+
+
+    // Meeting Details Data
+    "ARBDR.MTG.Director.Views::MTG_DIR_MeetingDetails" as "YA3t30lxLlq8KDpZ"
+    key("METID")
+    navigates(
+        "MTG_DIR_Attendees"         as "XFZVNuQGPO8avmhh",
+        "MTG_DIR_Subsequent"        as "cMAjcLJHBsje0gYC",
+        "MTG_DIR_MeetingNotesTab"   as "wit000p5yhk3bmi1",
+        "MTG_DIR_CorrectiveAction"  as "xuuy8pVDuTHXwJph",
+        "MTG_DIR_MeetingAttachment" as "QE7qEIKsuldSJTOM",
+        "MTG_DIR_StriveReprtINCRisk"as "cb1lzoybegrm99jk"
+    )
+    parameters via key and entity "gjJidjLfEm83PWdc" results property "Execute"
+    create forbidden
+    update forbidden  
+    delete forbidden;
+
+
+   // Attendees List
+    "ARBDR.MTG.Director.Views::MTG_DIR_Attendees" as "XFZVNuQGPO8avmhh"
+    key("MTPID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_Attendees"
+    principal "YA3t30lxLlq8KDpZ"("METID") multiplicity "1" 
+    dependent "XFZVNuQGPO8avmhh"("METID") multiplicity "*";
+
+    // Subsequent List
+    "ARBDR.MTG.Director.Views::MTG_DIR_Subsequent" as "cMAjcLJHBsje0gYC"
+    key("MTPID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_Subsequent"
+    principal "YA3t30lxLlq8KDpZ"("METID") multiplicity "1" 
+    dependent "cMAjcLJHBsje0gYC"("METID") multiplicity "*";
+    
+    //Strive Report
+    
+     "ARBDR.MTG.Director.Views::MTG_DIR_StriveReprtINCRisk" as "cb1lzoybegrm99jk"
+    key("STRID")
+    create forbidden
+    update forbidden    
+    delete forbidden;
+    association "MTG_DIR_StriveReprtINCRisk"
+	principal "YA3t30lxLlq8KDpZ"("METID") multiplicity "1"
+	dependent "cb1lzoybegrm99jk"("METID") multiplicity "*";
+
+   //Notes Tab
+    "ARBDR.MTG.Director.Views::MTG_DIR_MeetingNotesTab" as "wit000p5yhk3bmi1"
+    key("NOTID")
+    navigates(
+        "MTG_DIR_MeetingNotesSendTo"  as "biMSNPKf9pw63YhM"
+    )
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_MeetingNotesTab"
+    principal "YA3t30lxLlq8KDpZ"("METID") multiplicity "1" 
+    dependent "wit000p5yhk3bmi1"("METID") multiplicity "*";
+    
+    
+    // Notes tab send to data
+    "ARBDR.MTG.Director.Views::MTG_DIR_MeetingNotesSendTo" as "biMSNPKf9pw63YhM"
+    key("NTSID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_MeetingNotesSendTo"
+    principal "wit000p5yhk3bmi1"("NOTID") multiplicity "1" 
+    dependent "biMSNPKf9pw63YhM"("NOTID") multiplicity "*";   
+    
+
+   // Corrective Action
+    "ARBDR.MTG.Director.Views::MTG_DIR_CorrectiveAction" as "xuuy8pVDuTHXwJph"
+    key("ACTID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_CorrectiveAction"
+    principal "YA3t30lxLlq8KDpZ"("METID") multiplicity "1" 
+    dependent "xuuy8pVDuTHXwJph"("METID") multiplicity "*";
+
+
+
+    // Meeting Attachment Tab Data
+    "ARBDR.MTG.Director.Views::MTG_DIR_MeetingAttachment" as "QE7qEIKsuldSJTOM"
+    key("MATID")
+    navigates(
+        "MTG_DIR_Attachment"  as "WQwyEQS3oYo9emAN"
+    )
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_MeetingAttachment"
+    principal "YA3t30lxLlq8KDpZ"("METID") multiplicity "1" 
+    dependent "QE7qEIKsuldSJTOM"("METID") multiplicity "*";
+
+   
+    "ARBDR.MTG.Director.Views::MTG_DIR_Attachment" as "WQwyEQS3oYo9emAN"
+    key("ATTID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    association "MTG_DIR_Attachment"
+    principal "QE7qEIKsuldSJTOM"("MATID") multiplicity "1" 
+    dependent "WQwyEQS3oYo9emAN"("MATID") multiplicity "*";
+    
+   
+
+    // STRIVE Data
+    "ARBDR.MTG.Director.Views::MTG_DIR_STRIVEData" as "dplJjTWlD4I89EAV"
+    key("ID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    
+    // Event / Workflow Summary
+    "ARBDR.MTG.Director.Views::MTG_DIR_EventSummary" as "vHnpP32HSlCpITbq"
+    key("METID")
+    navigates(
+        "MTG_DIR_Attachmentsummary" as "UkiLOrwevpaUkpTv"
+    )
+    create forbidden
+    update forbidden   
+    delete forbidden;
+    
+
+    //Attachment smmary 
+    
+     "ARBDR.MTG.Director.Views::MTG_DIR_Attachmentsummary" as "UkiLOrwevpaUkpTv"
+    key("ATTID","METID","CSUMID","MATID")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    
+    association "MTG_DIR_Attachmentsummary" 
+   principal "vHnpP32HSlCpITbq"("SMRID") multiplicity "1" 
+   dependent "UkiLOrwevpaUkpTv"("CSUMID") multiplicity "*";
+
+    
+    // Email Summary
+    "ARBDR.MTG.Director.Views::MTG_DIR_EmailSummary" as "DaxukumHzZdE9A4l"
+    key("EMLOG")
+    create forbidden
+    update forbidden  
+    delete forbidden;
+    
+
+    
+    
+    
+
+//***************************************************************** POST SERVICES ************************************************//
+
+ // Entity for create/ Update Meeting
+    "ARBDR.MTG.Views::MTG_M_Clob" as "Cag2GvRsu56DeudU" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::createUpdateMeeting";   
+
+    // Entity for Delete All type 
+    "ARBDR.MTG.Views::MTG_M_Clob" as "GOfobSMz0N8Ba57a" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::DeleteAllTypes";   
+
+    // Entity for Attachment
+    "ARBDR.MTG.Views::MTG_M_Clob" as "A0CGpqx7nWUlk93y" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::createAttachment";   
+
+    // Entity for Delete Meeting
+    "ARBDR.MTG.Views::MTG_M_Clob" as "LeWId1KOOIYj8oFx" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::DeleteMeetings";   
+    
+    // Entity for Reopen Meeting
+    "ARBDR.MTG.Views::MTG_M_Clob" as "GI8LPD9SZHi8Mt96" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::reopenMeeting";   
+    
+    // Send to review Meeting CA
+    "ARBDR.MTG.Views::MTG_M_Clob" as "xN1KvC4UHAW0ybmg" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO")
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::SendToReviewMeetingCA"; 
+    
+    // close / follow up Meeting CA
+    "ARBDR.MTG.Views::MTG_M_Clob" as "fWYqE8X67dtD0zC8" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO")
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::closeFollowUpMeetingCA"; 
+    
+    //update meeting CA
+    "ARBDR.MTG.Views::MTG_M_Clob" as "NlZ5rdCTNiiGfaSf" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO")
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::updateMeetingCA"; 
+    
+    //bulk meeting CA
+    "ARBDR.MTG.Views::MTG_M_Clob" as "eh3j3S9yOJgGT39Z" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO")
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::CreateBulkCorrectiveActions";     
+//***************************************************************** EMAIL ********************************************************//
+
+    // Entity to Create Meeting email
+    "ARBDR.MTG.Views::MTG_M_Clob" as "zrL6gveg148IGHLG" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::emailCreateMeeting";  
+    
+    // Entity to Email Meeting Notes send To
+    "ARBDR.MTG.Views::MTG_M_Clob" as "mbTbPIqWISggiUFs" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::emailMeetingNoteSendTo";  
+ 
+    // Entity to Email Corrective Action Assigned
+    "ARBDR.MTG.Views::MTG_M_Clob" as "ClkJW05ULVaPHvm8" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.Library:createUpdateMeeting.xsjslib::emailCorrectiveActionAssigned";  
+    
+    //Email Resend
+    "ARBDR.MTG.Views::MTG_M_Clob" as "G68EWW1BeQjLZQcA" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU")
+    create using "ARBDR.MTG.EmailBuilder.Library:EmailCommon.xsjslib::EmailResend";   
+    
+//***************************************************************** POST SERVICES ************************************************//
+
+    //entity for post UI Error log
+    "ARBDR.MTG.Views::MTG_M_Clob" as "pnreqvs1velzditm814h" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU") 
+    create using "ARBDR.MTG.Library:MTG_Common.xsjslib::UIErrorLog";    
+
+
+}

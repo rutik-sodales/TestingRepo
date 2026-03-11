@@ -1,0 +1,24 @@
+
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	:  Nikita K								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: common        		                                    */
+/* Procedure Name 				: prUpdateMeetingFolderPath.hdbprocedure	                */
+/********************************************************************************************/
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateMeetingFolderPath" (
+    IN METID INTEGER,             -- Meeting Id
+    IN ATTFP NVARCHAR(100)        -- Attachment Path
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR" 
+   AS
+BEGIN
+
+   -- Update data into Meeting details table
+   UPDATE "ARBDR"."MTG_T_METDT" 
+   SET ATTFP = :ATTFP, CHNBY = SESSION_USER, CHNDT = CURRENT_DATE, CHNTM = CURRENT_TIME 
+   WHERE METID = :METID AND ISDEL = '0'; 
+
+END  

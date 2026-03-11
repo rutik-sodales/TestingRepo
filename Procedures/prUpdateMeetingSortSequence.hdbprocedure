@@ -1,0 +1,22 @@
+/************************************* Project : Meeting ************************************/
+/* Developer Name 			  	:  Nikita K							                */
+/* Date      					: 09/12/2025	                                            */
+/* Application Name             : Meeting                                                   */
+/* Procedure Name 				: prUpdateMeetingSortSequence                               */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateMeetingSortSequence" (
+    IN METID INTEGER,       -- Meeting Id
+    IN SEQUN INTEGER        -- Sequence Number
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR" 
+   AS
+BEGIN
+
+   -- Update data into Meeting details table
+   UPDATE "ARBDR"."MTG_T_METDT" 
+   SET SEQUN = :SEQUN,CHNBY = SESSION_USER, CHNDT = CURRENT_DATE, CHNTM = CURRENT_TIME 
+   WHERE METID = :METID AND ISDEL = '0'; 
+
+END  

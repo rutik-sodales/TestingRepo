@@ -1,0 +1,50 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	: Rutik Mandlik								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prCreateUpdateNotes.hdbprocedure	                        */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateUpdateNotes" ( 
+	IN  NOTID	INTEGER,            -- Meeting Notes Unique Id
+	IN  METID	INTEGER,            -- Meeting ID(Foreign Key)
+	IN  NOTBY	NVARCHAR(30),	    -- Note By ID
+	IN  SUBDT	DATE,               -- Notes Submission Date
+	IN  SNDTO	NVARCHAR(30),	    -- Notes Send To (ID)
+	IN  NOTDS	NVARCHAR(5000),	    -- Notes Description
+   OUT  ONOTID  INTEGER             -- Output Note ID
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+   
+    IF :NOTID = 0 THEN
+
+        DECLARE COLUMN_ID INTEGER;
+        DECLARE QU NVARCHAR(150);
+        DECLARE SEQ NVARCHAR(100);
+
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_NOTES" 
+            ( METID, NOTBY, SUBDT, SNDTO, NOTDS, ISDEL, CRTBY, CRTDT, CRTTM )
+        VALUES 
+            ( METID, NOTBY, SUBDT, SNDTO, NOTDS, 0, SESSION_USER, CURRENT_DATE, CURRENT_TIME ); 
+
+        -- Get sequence name for NOTID
+        SELECT '"_SYS_SEQUENCE_' || COLUMN_ID || '_#0_#"'
+            INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME = 'MTG_T_NOTES' AND SCHEMA_NAME = 'ARBDR' AND COLUMN_NAME = 'NOTID';
+            QU := 'SELECT ' || SEQ || '.CURRVAL FROM DUMMY';
+        EXECUTE IMMEDIATE QU INTO ONOTID;
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_NOTES" 
+        SET METID=:METID, NOTBY=:NOTBY, SUBDT=:SUBDT, SNDTO=:SNDTO, NOTDS=:NOTDS,
+            CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME
+        WHERE NOTID = :NOTID AND ISDEL = '0';
+        
+        ONOTID:=:NOTID;
+
+    END IF;
+END

@@ -1,0 +1,41 @@
+
+/************************************* Project : Meeting  ***********************************/
+/* Developer Name 			  	:  Nikita K						                    */
+/* Date      					: 23/12/2025	                                            */
+/* Application Name             : Create Meeting                                            */
+/* Procedure Name 				: prCreateStriveReport.hdbprocedure			                */
+/********************************************************************************************/  
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateStriveReport" (
+    IN  INRID   INTEGER,        -- 'INC/RISK MNG ID', 
+    IN  METID   BIGINT ,        -- 'MEETING- foreign key',
+    IN  NAME    NVARCHAR(100),  -- 'CASE NAME', 
+    IN  FLAG    INTEGER         -- 'INC-1, RISK-2, ELSE-0',
+    
+)
+   LANGUAGE SQLSCRIPT 
+   SQL SECURITY INVOKER 
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+   DECLARE CNT INTEGER;
+
+    SELECT COUNT(STRID) INTO CNT FROM "ARBDR"."MTG_T_STRVE" WHERE  METID=:METID AND INRID=:INRID ;
+
+    IF CNT = 0 THEN  
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_STRVE" (INRID, METID, NAME, FLAG, ISDEL, CRTBY, CRTTM, CRTDT)
+        VALUES ( INRID, METID, NAME, FLAG, '0', SESSION_USER, CURRENT_TIME, CURRENT_DATE);
+    
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_STRVE"
+        SET
+            ISDEL = '0',
+            CHNBY = SESSION_USER,CHNDT = CURRENT_DATE,CHNTM = CURRENT_TIME 
+         WHERE METID=:METID AND INRID=:INRID  ;
+    
+    END IF;
+
+END
+

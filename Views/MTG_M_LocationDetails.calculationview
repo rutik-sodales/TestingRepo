@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_M_LocationDetails" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="RSM_M_LocationDetails"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="UNQID" datatype="INTEGER"/>
+      <viewAttribute id="GRPID" datatype="INTEGER"/>
+      <viewAttribute id="GRPNM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="RIGNM" datatype="NVARCHAR" length="20"/>
+      <viewAttribute id="MGRID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="MGRNM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="POSIT" datatype="NVARCHAR" length="100"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+        SELECT T.UNQID, T.GRPID, T1.GRPNM, T.RIGNM, T.MGRID, T.MGRNM, T.POSIT  
+        FROM &quot;ARBDR&quot;.&quot;RSM_M_RIGNM&quot; T
+        LEFT JOIN &quot;ARBDR&quot;.&quot;RSM_M_GROUP&quot; T1 ON T.GRPID = T1.UNQID AND T1.ISDEL = '0'
+        WHERE T.ISDEL = 0;
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="UNQID" order="1">
+      <keyMapping columnObjectName="Script_View" columnName="UNQID"/>
+    </attribute>
+    <attribute id="GRPID" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="GRPID"/>
+    </attribute>
+    <attribute id="GRPNM" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="GRPNM"/>
+    </attribute>
+    <attribute id="RIGNM" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="RIGNM"/>
+    </attribute>
+    <attribute id="MGRID" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="MGRID"/>
+    </attribute>
+    <attribute id="MGRNM" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="MGRNM"/>
+    </attribute>
+    <attribute id="POSIT" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="POSIT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

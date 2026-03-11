@@ -1,0 +1,11 @@
+description = "https://l650495-iflmap.hcisbp.sa1.hana.ondemand.com/http/ADCDEV/SendMail";
+host = "l650495-iflmap.hcisbp.sa1.hana.ondemand.com";
+port = 443;
+proxyType = none;
+proxyHost = "proxy";
+proxyPort = 8080;
+authType = none; 
+useSSL = true;
+timeout = 300000;
+sslHostCheck = true;
+sslAuth = anonymous;

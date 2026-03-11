@@ -1,0 +1,41 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	:  Nikita K								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: common        		                                    */
+/* Procedure Name 				: prCreateUpdateAttachment.hdbprocedure	                    */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateUpdateAttachment" ( 
+    IN  ATTID	INTEGER,         -- Attachment Unique Id( Primary Key )',
+    IN  MATID	INTEGER,         -- Meeting Attachment ID( Foreign key )',
+    IN  METID	INTEGER,         -- Meeting ID(Foreign Key)',
+    IN  CSUMID	INTEGER,         -- Create summary id(Foreign Key)',
+    IN  DSUMID	INTEGER,         -- Delete summary id(Foreign Key)',
+    IN  ATTNM	NVARCHAR(250),   -- Attachment Name',
+    IN  OBJID	NVARCHAR(50),    -- Object ID/CMSID',
+    IN  TABNM	NVARCHAR(50)     -- Tab name',
+ 
+) 
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+   
+    IF :ATTID = 0 THEN
+
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_ATACH" 
+            ( MATID, METID, CSUMID, DSUMID, ATTNM, OBJID, TABNM, ISDEL, CRTBY, CRTDT, CRTTM )
+        VALUES 
+            ( MATID, METID, CSUMID, DSUMID, ATTNM, OBJID, TABNM, 0, SESSION_USER, CURRENT_DATE, CURRENT_TIME ); 
+
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_ATACH" 
+        SET MATID=:MATID,  METID=:METID,  CSUMID=:CSUMID,  DSUMID=:DSUMID,  ATTNM=:ATTNM,  OBJID=:OBJID,  TABNM=:TABNM, 
+            CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME
+        WHERE ATTID = :ATTID AND ISDEL = '0';
+
+    END IF;
+END

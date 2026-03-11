@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_LDR_EmailSummary" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_EmailSummary"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="EMLOG" datatype="BIGINT"/>
+      <viewAttribute id="TO" datatype="NVARCHAR" length="5000"/>
+      <viewAttribute id="SEQID" datatype="INTEGER"/>
+      <viewAttribute id="SUBJT" datatype="NVARCHAR" length="1000"/>
+      <viewAttribute id="EMLBD" datatype="CLOB"/>
+      <viewAttribute id="APPNM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="SRVNM" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="STATS" datatype="NVARCHAR" length="20"/>
+      <viewAttribute id="ERRMSG" datatype="CLOB"/>
+      <viewAttribute id="REFID" datatype="BIGINT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = SELECT EMLOG,TO,SEQID,SUBJT,EMLBD,APPNM,SRVNM,STATS,
+             ERRMSG,REFID 
+             FROM &quot;ARBDR&quot;.&quot;MTG_T_EMLOG&quot;
+             WHERE ISDEL = '0' ; 
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="EMLOG" order="1">
+      <descriptions defaultDescription="EMLOG"/>
+      <keyMapping columnObjectName="Script_View" columnName="EMLOG"/>
+    </attribute>
+    <attribute id="TO" order="2">
+      <descriptions defaultDescription="TO"/>
+      <keyMapping columnObjectName="Script_View" columnName="TO"/>
+    </attribute>
+    <attribute id="SEQID" order="3">
+      <descriptions defaultDescription="SEQID"/>
+      <keyMapping columnObjectName="Script_View" columnName="SEQID"/>
+    </attribute>
+    <attribute id="SUBJT" order="4">
+      <descriptions defaultDescription="SUBJT"/>
+      <keyMapping columnObjectName="Script_View" columnName="SUBJT"/>
+    </attribute>
+    <attribute id="EMLBD" order="5">
+      <descriptions defaultDescription="EMLBD"/>
+      <keyMapping columnObjectName="Script_View" columnName="EMLBD"/>
+    </attribute>
+    <attribute id="APPNM" order="6">
+      <descriptions defaultDescription="APPNM"/>
+      <keyMapping columnObjectName="Script_View" columnName="APPNM"/>
+    </attribute>
+    <attribute id="SRVNM" order="7">
+      <descriptions defaultDescription="SRVNM"/>
+      <keyMapping columnObjectName="Script_View" columnName="SRVNM"/>
+    </attribute>
+    <attribute id="STATS" order="8">
+      <descriptions defaultDescription="STATS"/>
+      <keyMapping columnObjectName="Script_View" columnName="STATS"/>
+    </attribute>
+    <attribute id="ERRMSG" order="9">
+      <descriptions defaultDescription="ERRMSG"/>
+      <keyMapping columnObjectName="Script_View" columnName="ERRMSG"/>
+    </attribute>
+    <attribute id="REFID" order="10">
+      <descriptions defaultDescription="REFID"/>
+      <keyMapping columnObjectName="Script_View" columnName="REFID"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

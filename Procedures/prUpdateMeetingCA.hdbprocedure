@@ -1,0 +1,43 @@
+/***************************** Project : Corrective action **********************************/
+/* Developer Name 			  	: Nikita Kumbhar							     		    */
+/* Date      					: 07/01/2026												*/
+/* Application Name				: CA-Meeting            		                                    */
+/* Procedure Name 				: prUpdateMeetingCA.hdbprocedure	                        */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateMeetingCA" (
+    
+    IN	ACTID	INTEGER,	        -- Meeting Corrective actions Unique Id
+    IN	METID	INTEGER,	        -- Meeting ID(Foreign Key)
+    IN	SVRTY	SMALLINT,	        -- Severity
+    IN	DUEDT	DATE,	            -- Due Date
+    IN	ATOID	NVARCHAR(30),	    -- Assigned To(ID)
+    IN	ACTRQ	NVARCHAR(5000),	    -- Action Required
+    IN	STATS	SMALLINT,	        -- Status    
+    OUT OACTID  INTEGER
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+   AS
+BEGIN
+   
+    IF :ACTID != 0 THEN
+    
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_CACTN" 
+        SET METID=:METID, 
+            SVRTY=:SVRTY, 
+            DUEDT=:DUEDT,  
+            ATOID=:ATOID, 
+            ACTRQ=:ACTRQ, 
+            STATS=:STATS, 
+            CHNBY=SESSION_USER, 
+            CHNDT=CURRENT_DATE, 
+            CHNTM=CURRENT_TIME
+        WHERE ACTID = :ACTID AND ISDEL = '0';
+        
+        OACTID:=:ACTID;
+
+    END IF;
+    
+END

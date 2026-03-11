@@ -1,0 +1,11 @@
+description = "https://https://scd24adch7d1w007to.sa1.hana.ondemand.com//";
+host = "scd24adch7d1w007to.sa1.hana.ondemand.com";
+port = 443;
+proxyType = none;
+proxyHost = "proxy";
+proxyPort = 8080;
+authType = basic;
+useSSL = true;
+timeout = 300000;
+sslHostCheck = true;
+sslAuth = anonymous;

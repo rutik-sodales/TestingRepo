@@ -1,0 +1,15 @@
+{
+     "exposed" : true,  
+                  
+     "authentication" :                                            
+            {
+               "method": "Form"
+            },
+                 
+      "prevent_xsrf" : true, 
+      "cache-control" :"no-store" ,  
+       
+      "authorization" : [ 
+      "ARBDR.MTG.Director.slsmtgadccrmtgdir::Execute" 
+]
+     } 

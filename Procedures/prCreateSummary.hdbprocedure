@@ -1,0 +1,44 @@
+/***************************** Project : ADC Meeting Module *********************************/
+/* Developer Name 			  	: Rutik Mandlik								     		    */
+/* Date      					: 09/12/2025												*/
+/* Application Name				: common        		                                    */
+/* Procedure Name 				: prCreateSummary.hdbprocedure	                            */
+/********************************************************************************************/
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateSummary" (
+    
+    IN  METID       BIGINT,             --  Meeting unique id( Foreign Key)
+    IN  DOCID       BIGINT,             --  Attachment Id    
+    IN  TABNM       NVARCHAR (500),     --  Tab Updated Name
+    IN  DESCR       NVARCHAR (5000),    --  Updated Details/ Description
+    IN  SUBDT       DATE,               --  Browser Date/Record updated Date
+    IN  SUBTM       TIME,               --  Browser Time/Record updated Time
+    IN  DESAR       NVARCHAR (5000),    --  Updated Details/ Description - Arabic
+    IN  TABAR       NVARCHAR (500),     --  Tab Updated Name - Arabic
+    IN  NOTES       NVARCHAR(5000),     --  Notes
+    OUT OSMRID      BIGINT              --  Newly created Summary  Id    
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA ARBDR
+   AS
+BEGIN
+   
+    --Declare Variable for Further Uses
+    DECLARE COLUMN_ID   INTEGER;
+    DECLARE QU          NVARCHAR(150);
+    DECLARE SEQ         NVARCHAR(100);
+    
+    -- Insert Data Into The Summary Table
+    INSERT INTO "ARBDR"."MTG_T_EVNSM" 
+           (METID, DOCID, TABNM, DESCR, SUBDT, SUBTM, DESAR, TABAR, NOTES, ISDEL, CRTBY, CRTDT, CRTTM)
+    VALUES (METID, DOCID, TABNM, DESCR, SUBDT, SUBTM, DESAR, TABAR, NOTES, '0', SESSION_USER, CURRENT_DATE, CURRENT_TIME);
+    
+    -- Return Sequence id 
+    SELECT '"_SYS_SEQUENCE_'|| COLUMN_ID||'_#0_#"' INTO SEQ 
+    FROM TABLE_COLUMNS 
+    WHERE (TABLE_NAME='MTG_T_EVNSM' AND Schema_name='ARBDR') AND COLUMN_NAME='SMRID';
+    QU :='select '||SEQ||'.CURRVAL from DUMMY';
+    EXECUTE IMMEDIATE QU INTO OSMRID;
+   
+END
