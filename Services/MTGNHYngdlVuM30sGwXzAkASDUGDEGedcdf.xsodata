@@ -1,0 +1,48 @@
+service {
+
+
+  // Rolewise Path
+    "ARBDR.MTG.Views::MTG_M_RolewisePath" as "jsvmr31nfaikp2mg"
+    key("RLPID")
+    parameters via key and entity "INRGUID" results property "Execute"
+    create forbidden
+    update forbidden
+    delete forbidden; 
+    
+  // Encryption Key
+    "ARBDR.MTG.Views::MTG_M_GetEncryptionKey" as "DpJxEo9FLtJtHtOY"
+    key("LABTX")
+    create forbidden
+    update forbidden
+    delete forbidden; 
+
+    // Session User Info
+    "ARBDR.MTG.Views::MTG_M_LoggedInUser" as "qfllxbGnRXlizI3G"
+    key("EMPID")
+    create forbidden
+    update forbidden   
+    delete forbidden;
+ 
+    // Maxlength 
+    "ARBDR.MTG.Views::MTG_M_GetMaxLength" as "lftv7D7VSBoYVv0T"
+    key("COLUMN_NAME")
+    create forbidden   
+    update forbidden 
+    delete forbidden;
+    
+     // Masterdata list 
+    "ARBDR.MTG.Views::MTG_M_MasterDataList" as "uauxw2u202iqu0lb"
+    key("MDTID")
+    create forbidden  
+    update forbidden 
+    delete forbidden;
+    
+//***************************************************************** POST SERVICES ************************************************//
+
+    //entity for post UI Error log
+    "ARBDR.MTG.Views::MTG_M_Clob" as "pnreqvs1velzditm814h" 
+    with("ZY4FZ3G2TWDI1ETU","D4OXYPALUYAIDNSO") 
+    key ("ZY4FZ3G2TWDI1ETU") 
+    create using "ARBDR.MTG.Library:MTG_Common.xsjslib::UIErrorLog";
+    
+}
