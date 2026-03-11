@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_T_LoadDraft" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_T_LoadDraft"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="METID" datatype="INTEGER"/>
+    
+      <viewAttribute id="METNM" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="METYP_TXT" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="ASNLC" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="MTSDT" datatype="DATE"/>
+      <viewAttribute id="MTSTM" datatype="NVARCHAR" length="20"/>
+      <viewAttribute id="MTEDT" datatype="DATE"/>
+      <viewAttribute id="MTETM" datatype="NVARCHAR" length="20"/>
+      <viewAttribute id="MTSTS" datatype="INTEGER"/>
+      <viewAttribute id="MTSTS_TXT" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="ATTFP" datatype="NVARCHAR" length="100"/>
+    
+      <viewAttribute id="SUBDT" datatype="DATE"/>
+      <viewAttribute id="SUBTM" datatype="TIME"/>
+    
+      <viewAttribute id="METYP" datatype="INTEGER"/>
+      <viewAttribute id="ORGID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="ORGNM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="MTLOC" datatype="INTEGER"/>
+      <viewAttribute id="MTLOC_TXT" datatype="NVARCHAR" length="200"/>
+    
+      <viewAttribute id="METTL" datatype="NVARCHAR" length="200"/>
+    
+      <viewAttribute id="MTGRP" datatype="NVARCHAR" length="50"/>
+    
+      <viewAttribute id="TMPDL" datatype="NVARCHAR" length="1"/>
+    
+      <viewAttribute id="COUNTCA" datatype="NVARCHAR" length="100"/></viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+    SELECT DISTINCT T.METID, T.METNM, M1.VALUE AS METYP_TXT, T.ASNLC, T.MTSDT, T.MTSTM, T.MTEDT, 
+        T.MTETM, T.MTSTS, M2.VALUE AS MTSTS_TXT, T.ATTFP, T.SUBDT, T.SUBTM, T.METYP, 
+        T.CRTBY AS ORGID, M3.EMPNM AS ORGNM, T.MTLOC, M4.VALUE AS MTLOC_TXT, T.METTL, T.MTGRP,T.TMPDL,
+        T1.COUNTCA
+    FROM &quot;ARBDR&quot;.&quot;MTG_T_METDT&quot; T
+    LEFT JOIN (
+                SELECT METID,SUM(CASE WHEN STATS = 29 THEN 1 ELSE 0 END) || ' / ' ||  COUNT(ACTID) AS COUNTCA
+                FROM &quot;ARBDR&quot;.&quot;MTG_T_CACTN&quot;
+                WHERE ISDEL = '0'
+                GROUP BY METID
+            ) T1 ON T1.METID = T.METID 
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M1 ON T.METYP = M1.SEQID AND M1.ISDEL = '0'
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M2 ON T.MTSTS = M2.SEQID AND M2.ISDEL = '0'
+    INNER JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot;     M3 ON LOWER( T.CRTBY ) = LOWER( M3.EMPID ) AND M3.ISDEL = '0'
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M4 ON T.MTLOC = M4.SEQID AND M4.ISDEL = '0'
+    WHERE T.ISDEL = '0' AND T.ISAVE = '0';
+
+END /********* End Procedure Script ************/  </definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METNM" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="METNM"/>
+    </attribute>
+    <attribute id="METYP_TXT" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="METYP_TXT"/>
+    </attribute>
+    <attribute id="ASNLC" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="ASNLC"/>
+    </attribute>
+    <attribute id="MTSDT" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="MTSDT"/>
+    </attribute>
+    <attribute id="MTSTM" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTM"/>
+    </attribute>
+    <attribute id="MTEDT" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="MTEDT"/>
+    </attribute>
+    <attribute id="MTETM" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="MTETM"/>
+    </attribute>
+    <attribute id="MTSTS" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTS"/>
+    </attribute>
+    <attribute id="MTSTS_TXT" order="10">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTS_TXT"/>
+    </attribute>
+    <attribute id="ATTFP" order="11">
+      <keyMapping columnObjectName="Script_View" columnName="ATTFP"/>
+    </attribute>
+  
+    <attribute id="SUBDT" order="12">
+  
+      <keyMapping columnObjectName="Script_View" columnName="SUBDT"/>
+  
+    </attribute>
+    <attribute id="SUBTM" order="13">
+      <keyMapping columnObjectName="Script_View" columnName="SUBTM"/>
+    </attribute>
+  
+    <attribute id="METYP" order="14">
+  
+      <keyMapping columnObjectName="Script_View" columnName="METYP"/>
+  
+    </attribute>
+    <attribute id="ORGID" order="15">
+      <keyMapping columnObjectName="Script_View" columnName="ORGID"/>
+    </attribute>
+    <attribute id="ORGNM" order="16">
+      <keyMapping columnObjectName="Script_View" columnName="ORGNM"/>
+    </attribute>
+    <attribute id="MTLOC" order="17">
+      <keyMapping columnObjectName="Script_View" columnName="MTLOC"/>
+    </attribute>
+    <attribute id="MTLOC_TXT" order="18">
+      <keyMapping columnObjectName="Script_View" columnName="MTLOC_TXT"/>
+    </attribute>
+  
+    <attribute id="METTL" order="19">
+  
+      <keyMapping columnObjectName="Script_View" columnName="METTL"/>
+  
+    </attribute>
+  
+    <attribute id="MTGRP" order="20">
+  
+      <keyMapping columnObjectName="Script_View" columnName="MTGRP"/>
+  
+    </attribute>
+  
+    <attribute id="TMPDL" order="21">
+  
+      <keyMapping columnObjectName="Script_View" columnName="TMPDL"/>
+  
+    </attribute>
+  
+    <attribute id="COUNTCA" order="22">
+  
+      <keyMapping columnObjectName="Script_View" columnName="COUNTCA"/>
+  
+    </attribute></attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="METID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="METID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

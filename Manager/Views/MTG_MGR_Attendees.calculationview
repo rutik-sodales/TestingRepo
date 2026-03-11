@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_MGR_Attendees" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_Attendees"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="MTPID" datatype="INTEGER"/>
+    
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="MTPNM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="MTEID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="MTPOS" datatype="NVARCHAR" length="300"/>
+      <viewAttribute id="MPCOM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="MPEML" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="MPSGN" datatype="CLOB"/>
+    
+      <viewAttribute id="ATTEI" datatype="SMALLINT"/>
+      <viewAttribute id="ATTEI_TXT" datatype="NVARCHAR" length="300"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+            SELECT T.MTPID, T.METID, T.MTPNM, T.MTEID, T.MTPOS, T.MPCOM, T.MPEML, T.MPSGN , T.ATTEI , M1.VALUE ATTEI_TXT
+            FROM &quot;ARBDR&quot;.&quot;MTG_T_PERDT&quot; T
+            LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M1 ON T.ATTEI = M1.SEQID AND M1.ISDEL = '0'
+            WHERE T.ISDEL = '0' AND T.ISASP = '1';
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METID" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="MTPNM" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="MTPNM"/>
+    </attribute>
+    <attribute id="MTEID" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="MTEID"/>
+    </attribute>
+    <attribute id="MTPOS" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="MTPOS"/>
+    </attribute>
+    <attribute id="MPCOM" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="MPCOM"/>
+    </attribute>
+    <attribute id="MPEML" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="MPEML"/>
+    </attribute>
+    <attribute id="MPSGN" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="MPSGN"/>
+    </attribute>
+  
+    <attribute id="ATTEI" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="ATTEI"/>
+    </attribute>
+    <attribute id="ATTEI_TXT" order="10">
+      <keyMapping columnObjectName="Script_View" columnName="ATTEI_TXT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="MTPID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="MTPID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

@@ -1,0 +1,5 @@
+{
+    "description": "Job created dynamically for corrective action email trigger",
+    "action": "ARBDR.MTG.Library:MTG_JobTriggerFailEmail.xsjs::handelPost",
+    "schedules": []  
+}

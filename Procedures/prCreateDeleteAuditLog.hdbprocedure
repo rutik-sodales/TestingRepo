@@ -1,0 +1,24 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	: Nikita K					     		            */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prCreateDeleteAuditLog.hdbprocedure	                    */
+/********************************************************************************************/
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateDeleteAuditLog" (
+    IN METID   INTEGER,              -- MEETING ID
+    IN BDESC   NVARCHAR(100),        -- BRIEF DESCRIPTION
+    IN REASON  NVARCHAR(5000)        -- REASON GIVEN BY USER.'
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA ARBDR
+   AS
+BEGIN
+    -- INSERT DATA INTO DELETE AUDIT LOG TABLE
+    INSERT INTO "ARBDR"."MTG_T_DLALG" 
+        (METID, BDESC, REASON, ISDEL,CRTBY,CRTDT,CRTTM) 
+    VALUES
+        (METID, BDESC, REASON, '0',SESSION_USER,CURRENT_DATE,CURRENT_TIME);   
+   
+END

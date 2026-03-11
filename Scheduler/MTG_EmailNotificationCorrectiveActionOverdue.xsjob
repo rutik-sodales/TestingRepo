@@ -1,0 +1,12 @@
+{
+    "description": "STRIVE Notification - Due Corrective Action - On the due date Escalation 4AM riyadh ",
+    "action": "ARBDR.MTG.EmailBuilder.Library:CorrectiveActionOverdueNotification.xsjs::handleGet",
+    "schedules": [
+       {
+          "description": "STRIVE Notification - Due Corrective Action - On the due date Escalation",
+          "xscron": "* * * * 11 49 00",
+          "parameter": {
+             }
+       } 
+    ]  
+}

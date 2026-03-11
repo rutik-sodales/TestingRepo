@@ -1,0 +1,49 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	:  Nikita K								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prCreateUpdateNotesSendTo.hdbprocedure	                */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateUpdateNotesSendTo" ( 
+	IN NTSID	INTEGER,            -- Notes tab send to Primary Key'
+    IN NOTID    INTEGER,            -- Meeting Notes (Foreign Key)
+    IN METID    INTEGER,            -- Meeting ID(Foreign Key)
+    IN USRID    NVARCHAR(30),	    -- Send to employee Id
+    IN SNDEM    NVARCHAR(100),	    -- Send to email id
+    OUT  ONTSID  INTEGER 
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+   
+    IF :NTSID = 0 THEN
+    
+        DECLARE COLUMN_ID INTEGER;
+        DECLARE QU NVARCHAR(150);
+        DECLARE SEQ NVARCHAR(100);
+        
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_NTSND" 
+            ( NOTID, METID, USRID, SNDEM, ISDEL, CRTBY, CRTDT, CRTTM )
+        VALUES 
+            ( NOTID, METID, USRID, SNDEM, 0, SESSION_USER, CURRENT_DATE, CURRENT_TIME ); 
+
+        -- Get sequence name for NTSID
+        SELECT '"_SYS_SEQUENCE_' || COLUMN_ID || '_#0_#"'
+            INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME = 'MTG_T_NTSND' AND SCHEMA_NAME = 'ARBDR' AND COLUMN_NAME = 'NTSID';
+            QU := 'SELECT ' || SEQ || '.CURRVAL FROM DUMMY';
+        EXECUTE IMMEDIATE QU INTO ONTSID;
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_NTSND" SET  
+            NOTID=:NOTID, METID=:METID, USRID=:USRID, SNDEM=:SNDEM,
+            CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME
+        WHERE NTSID = :NTSID AND ISDEL = '0';
+        
+        ONTSID:=:NTSID;
+    
+    END IF;
+END

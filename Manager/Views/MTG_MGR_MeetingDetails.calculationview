@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_MGR_MeetingDetails" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_MeetingDetails"/>
+<localVariables>
+  <variable id="OMETID" parameter="true">
+    <variableProperties datatype="INTEGER">
+      <valueDomain type="empty"/>
+      <selection multiLine="false" type="SingleValue"/>
+    </variableProperties>
+  </variable>
+</localVariables>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="METNM" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="METYP" datatype="INTEGER"/>
+      <viewAttribute id="MTLOC" datatype="INTEGER"/>
+      <viewAttribute id="MTGRP" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="ASNLC" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="METTL" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="MTSDT" datatype="DATE"/>
+      <viewAttribute id="MTSTM" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="MTEDT" datatype="DATE"/>
+      <viewAttribute id="MTETM" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="ISPER" datatype="INTEGER"/>
+      <viewAttribute id="ATTEI" datatype="INTEGER"/>
+      <viewAttribute id="MTAGD" datatype="NVARCHAR" length="5000"/>
+      <viewAttribute id="MTMIT" datatype="NVARCHAR" length="5000"/>
+      <viewAttribute id="MTSTS" datatype="INTEGER"/>
+      <viewAttribute id="STRIV" datatype="NVARCHAR" length="500"/>
+      <viewAttribute id="CMNID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="CMNNM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="CMEML" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="CMPOS" datatype="NVARCHAR" length="300"/>
+      <viewAttribute id="CMSGN" datatype="CLOB"/>
+      <viewAttribute id="ATTFP" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="ISAVE" datatype="NVARCHAR" length="1"/>
+      <viewAttribute id="CRTBY" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="SUBDT" datatype="DATE"/>
+      <viewAttribute id="SUBTM" datatype="TIME"/>
+      <viewAttribute id="METYP_TXT" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="MTSTS_TXT" datatype="NVARCHAR" length="200"/>
+    
+      <viewAttribute id="CMCMP" datatype="NVARCHAR" length="200"/>
+    
+      <viewAttribute id="MTLOC_TXT" datatype="NVARCHAR" length="50"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <localVariable>#OMETID</localVariable>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+    SELECT  T.METID, T.METNM, T.METYP, T.MTLOC, T.MTGRP, T.ASNLC, T.METTL, T.MTSDT, T.MTSTM, T.MTEDT, T.MTETM, 
+        T.ISPER, T.ATTEI, T.MTAGD, T.MTMIT, T.MTSTS, T.STRIV, T.CMNID, T.CMNNM, T.CMEML, T.CMPOS, T.CMSGN, 
+        T.ATTFP, T.ISAVE, T.CRTBY, T.SUBDT, T.SUBTM, M1.VALUE AS METYP_TXT, M2.VALUE AS MTSTS_TXT, T.CMCMP,M3.VALUE MTLOC_TXT
+    FROM &quot;ARBDR&quot;.&quot;MTG_T_METDT&quot; T
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M1 ON T.METYP = M1.SEQID AND M1.ISDEL = '0'
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M2 ON T.MTSTS = M2.SEQID AND M2.ISDEL = '0'
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M3 ON T.MTLOC = M3.SEQID AND M3.ISDEL = '0'
+    WHERE T.ISDEL = '0' AND T.METID =:OMETID;
+  
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METID" order="1">
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="METNM" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="METNM"/>
+    </attribute>
+    <attribute id="METYP" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="METYP"/>
+    </attribute>
+    <attribute id="MTLOC" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="MTLOC"/>
+    </attribute>
+    <attribute id="MTGRP" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="MTGRP"/>
+    </attribute>
+    <attribute id="ASNLC" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="ASNLC"/>
+    </attribute>
+    <attribute id="METTL" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="METTL"/>
+    </attribute>
+    <attribute id="MTSDT" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="MTSDT"/>
+    </attribute>
+    <attribute id="MTSTM" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTM"/>
+    </attribute>
+    <attribute id="MTEDT" order="10">
+      <keyMapping columnObjectName="Script_View" columnName="MTEDT"/>
+    </attribute>
+    <attribute id="MTETM" order="11">
+      <keyMapping columnObjectName="Script_View" columnName="MTETM"/>
+    </attribute>
+    <attribute id="ISPER" order="12">
+      <keyMapping columnObjectName="Script_View" columnName="ISPER"/>
+    </attribute>
+    <attribute id="ATTEI" order="13">
+      <keyMapping columnObjectName="Script_View" columnName="ATTEI"/>
+    </attribute>
+    <attribute id="MTAGD" order="14">
+      <keyMapping columnObjectName="Script_View" columnName="MTAGD"/>
+    </attribute>
+    <attribute id="MTMIT" order="15">
+      <keyMapping columnObjectName="Script_View" columnName="MTMIT"/>
+    </attribute>
+    <attribute id="MTSTS" order="16">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTS"/>
+    </attribute>
+    <attribute id="STRIV" order="17">
+      <keyMapping columnObjectName="Script_View" columnName="STRIV"/>
+    </attribute>
+    <attribute id="CMNID" order="18">
+      <keyMapping columnObjectName="Script_View" columnName="CMNID"/>
+    </attribute>
+    <attribute id="CMNNM" order="19">
+      <keyMapping columnObjectName="Script_View" columnName="CMNNM"/>
+    </attribute>
+    <attribute id="CMEML" order="20">
+      <keyMapping columnObjectName="Script_View" columnName="CMEML"/>
+    </attribute>
+    <attribute id="CMPOS" order="21">
+      <keyMapping columnObjectName="Script_View" columnName="CMPOS"/>
+    </attribute>
+    <attribute id="CMSGN" order="22">
+      <keyMapping columnObjectName="Script_View" columnName="CMSGN"/>
+    </attribute>
+    <attribute id="ATTFP" order="23">
+      <keyMapping columnObjectName="Script_View" columnName="ATTFP"/>
+    </attribute>
+    <attribute id="ISAVE" order="24">
+      <keyMapping columnObjectName="Script_View" columnName="ISAVE"/>
+    </attribute>
+    <attribute id="CRTBY" order="25">
+      <keyMapping columnObjectName="Script_View" columnName="CRTBY"/>
+    </attribute>
+    <attribute id="SUBDT" order="26">
+      <keyMapping columnObjectName="Script_View" columnName="SUBDT"/>
+    </attribute>
+    <attribute id="SUBTM" order="27">
+      <keyMapping columnObjectName="Script_View" columnName="SUBTM"/>
+    </attribute>
+    <attribute id="METYP_TXT" order="28">
+      <keyMapping columnObjectName="Script_View" columnName="METYP_TXT"/>
+    </attribute>
+    <attribute id="MTSTS_TXT" order="29">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTS_TXT"/>
+    </attribute>
+  
+    <attribute id="CMCMP" order="30">
+  
+      <keyMapping columnObjectName="Script_View" columnName="CMCMP"/>
+  
+    </attribute>
+  
+    <attribute id="MTLOC_TXT" order="31">
+  
+      <keyMapping columnObjectName="Script_View" columnName="MTLOC_TXT"/>
+  
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_DIR_MeetingNotesSendTo" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="CUBE" schemaVersion="2.3" defaultClient="$$client$$" visibility="reportingEnabled" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_MeetingNotesTab"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="NTSID" datatype="INTEGER"/>
+      <viewAttribute id="NOTID" datatype="INTEGER"/>
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="USRID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="SNDEM" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="SNDNM" datatype="NVARCHAR" length="200"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+        SELECT NTE.NTSID, NTE.NOTID, NTE.METID, NTE.USRID, NTE.SNDEM, EMP.EMPNM AS SNDNM
+        FROM &quot;ARBDR&quot;.&quot;MTG_T_NTSND&quot; NTE
+        LEFT JOIN  &quot;ARBDR&quot;.&quot;M_EMPDT&quot; EMP ON LOWER( NTE.USRID ) = LOWER( EMP.EMPID ) AND EMP.ISDEL='0'
+        WHERE NTE.ISDEL = '0';
+
+END /********* End Procedure Script ************/
+
+</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="USRID" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="USRID"/>
+    </attribute>
+    <attribute id="SNDEM" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="SNDEM"/>
+    </attribute>
+    <attribute id="SNDNM" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="SNDNM"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="NTSID" order="1" aggregationType="sum" measureType="simple">
+      <measureMapping columnObjectName="Script_View" columnName="NTSID"/>
+    </measure>
+    <measure id="NOTID" order="2" aggregationType="sum" measureType="simple">
+      <measureMapping columnObjectName="Script_View" columnName="NOTID"/>
+    </measure>
+    <measure id="METID" order="3" aggregationType="sum" measureType="simple">
+      <measureMapping columnObjectName="Script_View" columnName="METID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+  <localDimensions/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

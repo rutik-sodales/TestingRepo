@@ -1,0 +1,45 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	:  Nikita K								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prCreateUpdatePersonList.hdbprocedure	                    */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateUpdatePersonList" (
+    IN  MTPID	INTEGER	,       -- Meeting person Unique Id(Primary Key)',
+    IN  METID	INTEGER	,       -- Meeting ID(Foreign Key)',
+    IN  MTPNM	NVARCHAR(200),	-- Meeting Person Name',
+    IN  MTEID	NVARCHAR(30),	-- Meeting Person Badge Number',
+    IN  MTPOS	NVARCHAR(300),	-- Meeting Person Position',
+    IN  MPCOM	NVARCHAR(200),	-- Meeting Person Company',
+    IN  MPEML	NVARCHAR(100),	-- Meeting Person Email',
+    IN  MPSGN	CLOB,	        -- Meeting Person Signature',
+    IN  ISASP	NVARCHAR(1),    -- Is Meeting Attendees-1/Subsequent Personnel-2/ Else-0',
+    IN  ATTEI   SMALLINT        -- Attendees Internal(24) or External(25) Persons'
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+
+   IF :MTPID = 0  THEN
+     
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_PERDT" 
+            ( METID, MTPNM, MTEID, MTPOS, MPCOM, MPEML, MPSGN, ISASP, ATTEI, ISDEL, CRTBY, CRTDT, CRTTM )
+        VALUES  
+            ( METID, MTPNM, MTEID, MTPOS, MPCOM, MPEML, MPSGN, ISASP, ATTEI,  0, SESSION_USER, CURRENT_DATE, CURRENT_TIME ); 
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_PERDT" 
+        SET METID=:METID, MTPNM=:MTPNM, MTEID=:MTEID, MTPOS=:MTPOS, MPCOM=:MPCOM, MPEML=:MPEML,
+            MPSGN=:MPSGN, ISASP=:ISASP, ATTEI=:ATTEI, CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME
+        WHERE MTPID =:MTPID AND ISDEL = '0';
+
+    END IF;
+END
+
+
+
+

@@ -1,0 +1,60 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	:  Nikita K							     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: PrCreateUpdateCorrectiveAction.hdbprocedure	            */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::PrCreateUpdateCorrectiveAction" (
+    
+    IN	ACTID	INTEGER,	        -- Meeting Corrective actions Unique Id
+    IN	METID	INTEGER,	        -- Meeting ID(Foreign Key)
+    IN	SVRTY	SMALLINT,	        -- Severity
+    IN	LGRP	NVARCHAR(50),	    -- Group
+    IN	LOCTN	NVARCHAR(30),	    -- Location
+    IN	ACRBY	NVARCHAR(30),	    -- Created By(Action Item)
+    IN	ACRDT	DATE,	            -- Created date(Action Item)
+    IN	DUEDT	DATE,	            -- Due Date
+    IN	ATOID	NVARCHAR(30),	    -- Assigned To(ID)
+    IN	ACTRQ	NVARCHAR(5000),	    -- Action Required
+    IN	STATS	SMALLINT,	        -- Status  
+    OUT OACTID  INTEGER
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+   AS
+BEGIN
+   
+    IF :ACTID = 0 THEN
+    
+        DECLARE COLUMN_ID INTEGER;
+        DECLARE QU NVARCHAR(150);
+        DECLARE SEQ NVARCHAR(100);
+
+
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_CACTN" 
+            ( METID, SVRTY, LGRP, LOCTN, ACRBY, ACRDT, DUEDT, ATOID, ACTRQ, STATS, BLFLG, ISDEL, CRTBY, CRTDT, CRTTM )
+        VALUES 
+            ( METID, SVRTY, LGRP, LOCTN, ACRBY, ACRDT, DUEDT, ATOID, ACTRQ, STATS, '0', 0, SESSION_USER, CURRENT_DATE, CURRENT_TIME ); 
+            
+        -- Get sequence name for OACTID
+        SELECT '"_SYS_SEQUENCE_' || COLUMN_ID || '_#0_#"'
+            INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME = 'MTG_T_CACTN' AND SCHEMA_NAME = 'ARBDR' AND COLUMN_NAME = 'ACTID';
+            QU := 'SELECT ' || SEQ || '.CURRVAL FROM DUMMY';
+        EXECUTE IMMEDIATE QU INTO OACTID;
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_CACTN" 
+        SET METID=:METID, SVRTY=:SVRTY, LGRP =:LGRP, LOCTN=:LOCTN, ACRBY=:ACRBY, ACRDT=:ACRDT, DUEDT=:DUEDT,  
+            ATOID=:ATOID, ACTRQ=:ACTRQ, STATS=:STATS, CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME
+        WHERE ACTID = :ACTID AND ISDEL = '0';
+        
+        OACTID:=:ACTID;
+
+    END IF;
+    
+END
+
+

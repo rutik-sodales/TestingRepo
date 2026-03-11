@@ -1,0 +1,11 @@
+description = "https://oauthasservices-s748pioqu6.sa1.hana.ondemand.com/oauth2/api/v1/token?grant_type=client_credentials";
+host = "oauthasservices-s748pioqu6.sa1.hana.ondemand.com";
+port = 443;
+proxyType = none;
+proxyHost = "proxy";
+proxyPort = 8080;
+authType = basic;
+useSSL = true;
+timeout = 300000;
+sslHostCheck = true;
+sslAuth = anonymous;

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="RSM_M_MasterDataList" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="RSM_M_MasterDataList"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="MDTID" datatype="INTEGER"/>
+      <viewAttribute id="TYPE" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="VALUE" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="SEQID" datatype="INTEGER"/>
+      <viewAttribute id="STATS" datatype="SMALLINT"/>
+      <viewAttribute id="COLID" datatype="INTEGER"/>
+    
+      <viewAttribute id="SEQIDS" datatype="NVARCHAR" length="10"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = SELECT MDTID, TYPE,
+             (CASE WHEN SESSION_CONTEXT('LOCALE') LIKE '%en%' THEN VALUE ELSE ARVAL END) AS VALUE,
+             SEQID, STATS, COLID, SEQID AS SEQIDS
+             FROM &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; WHERE ISDEL = '0' ;
+
+END /********* End Procedure Script ************/
+</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="MDTID" order="1">
+      <keyMapping columnObjectName="Script_View" columnName="MDTID"/>
+    </attribute>
+    <attribute id="TYPE" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="TYPE"/>
+    </attribute>
+    <attribute id="VALUE" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="VALUE"/>
+    </attribute>
+    <attribute id="SEQID" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="SEQID"/>
+    </attribute>
+    <attribute id="STATS" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="STATS"/>
+    </attribute>
+    <attribute id="COLID" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="COLID"/>
+    </attribute>
+  
+    <attribute id="SEQIDS" order="7">
+  
+      <keyMapping columnObjectName="Script_View" columnName="SEQIDS"/>
+  
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario> 

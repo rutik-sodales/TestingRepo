@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_LDR_MeetingAttachment" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_MeetingAttachment"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="MATID" datatype="INTEGER"/>
+    
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="TITLE" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="UPDBY" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="UPDDT" datatype="DATE"/>
+      <viewAttribute id="DESC" datatype="NVARCHAR" length="500"/>
+      <viewAttribute id="SUBDT" datatype="DATE"/>
+      <viewAttribute id="SUBTM" datatype="TIME"/>
+      <viewAttribute id="CRTBY" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="UPDDT_NM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="CRTBY_NM" datatype="NVARCHAR" length="200"/>
+    
+      <viewAttribute id="ATTYP" datatype="NVARCHAR" length="30"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+        SELECT T.MATID, T.METID, T.TITLE, T.UPDBY, T.UPDDT, T.DESC, T.SUBDT, T.SUBTM, T.CRTBY,
+            M1.EMPNM AS UPDDT_NM, M2.EMPNM AS CRTBY_NM, T.ATTYP
+        FROM &quot;ARBDR&quot;.&quot;MTG_T_MATCH&quot; T
+        LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot; M1 ON LOWER( T.UPDBY ) = LOWER( M1.EMPID ) AND M1.ISDEL = '0'
+        LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot; M2 ON LOWER( T.CRTBY ) = LOWER( M2.EMPID ) AND M2.ISDEL = '0'
+        WHERE T.ISDEL = '0';
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METID" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="TITLE" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="TITLE"/>
+    </attribute>
+    <attribute id="UPDBY" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="UPDBY"/>
+    </attribute>
+    <attribute id="UPDDT" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="UPDDT"/>
+    </attribute>
+    <attribute id="DESC" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="DESC"/>
+    </attribute>
+    <attribute id="SUBDT" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="SUBDT"/>
+    </attribute>
+    <attribute id="SUBTM" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="SUBTM"/>
+    </attribute>
+    <attribute id="CRTBY" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="CRTBY"/>
+    </attribute>
+    <attribute id="UPDDT_NM" order="10">
+      <keyMapping columnObjectName="Script_View" columnName="UPDDT_NM"/>
+    </attribute>
+    <attribute id="CRTBY_NM" order="11">
+      <keyMapping columnObjectName="Script_View" columnName="CRTBY_NM"/>
+    </attribute>
+  
+    <attribute id="ATTYP" order="12">
+      <keyMapping columnObjectName="Script_View" columnName="ATTYP"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="MATID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="MATID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

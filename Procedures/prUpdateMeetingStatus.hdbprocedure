@@ -1,0 +1,21 @@
+/************************************* Project : Meeting ************************************/
+/* Developer Name 			  	: Rutik Mandlik							                    */
+/* Date      					: 22/12/2025	                                            */
+/* Application Name             : Meeting                                                   */
+/* Procedure Name 				: prUpdateMeetingStatus                                     */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateMeetingStatus" ( 
+    IN METID INTEGER       -- Meeting Id
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+   AS
+BEGIN
+
+    -- Update data into Meeting details table
+    UPDATE "ARBDR"."MTG_T_METDT"
+    SET MTSTS = 32, CHNBY = SESSION_USER, CHNDT = CURRENT_DATE, CHNTM = CURRENT_TIME            -- SEQID of Reopen is 32 
+    WHERE METID=:METID AND ISDEL='0' ;
+   
+END

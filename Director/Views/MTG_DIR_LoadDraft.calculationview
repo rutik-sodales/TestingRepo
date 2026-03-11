@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_DIR_LoadDraft" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_T_LoadDraft"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="METID" datatype="INTEGER"/>
+    
+      <viewAttribute id="METNM" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="METYP_TXT" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="ASNLC" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="MTSDT" datatype="DATE"/>
+      <viewAttribute id="MTSTM" datatype="TIME"/>
+      <viewAttribute id="MTEDT" datatype="DATE"/>
+      <viewAttribute id="MTETM" datatype="TIME"/>
+      <viewAttribute id="ATTFP" datatype="NVARCHAR" length="100"/>
+    
+      <viewAttribute id="SUBDT" datatype="DATE"/>
+      <viewAttribute id="SUBTM" datatype="TIME"/>
+    
+      <viewAttribute id="CRTBY" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="CRTDT" datatype="DATE"/>
+      <viewAttribute id="METTL" datatype="NVARCHAR" length="200"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+     SELECT DISTINCT  T.METID, T.METNM, M1.VALUE AS METYP_TXT, T.ASNLC, T.MTSDT, T.MTSTM, T.MTEDT, T.MTETM,  T.ATTFP, T.SUBDT, T.SUBTM, 
+    IFNULL(T.CHNBY, T.CRTBY) CRTBY ,
+    IFNULL(T.CHNDT, T.CRTDT) CRTDT ,T.METTL
+    FROM &quot;ARBDR&quot;.&quot;MTG_T_METDT&quot; T
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_T_PERDT&quot; T2 ON T.METID = T2.METID AND T2.ISDEL = '0'
+    LEFT JOIN &quot;ARBDR&quot;.&quot;MTG_M_MSTDT&quot; M1 ON T.METYP = M1.SEQID AND M1.ISDEL = '0'
+    WHERE T.ISDEL = '0' AND T.ISAVE = '1' AND 
+    ((LOWER( T.CRTBY ) = LOWER( SESSION_USER ))
+    OR (LOWER(T2.MTEID) = LOWER(SESSION_USER) AND T2.ISASP ='1')
+    OR (LOWER(T.CMNID)=LOWER(SESSION_USER))    
+    );
+
+END /********* End Procedure Script ************/  </definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="METNM" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="METNM"/>
+    </attribute>
+    <attribute id="METYP_TXT" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="METYP_TXT"/>
+    </attribute>
+    <attribute id="ASNLC" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="ASNLC"/>
+    </attribute>
+    <attribute id="MTSDT" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="MTSDT"/>
+    </attribute>
+    <attribute id="MTSTM" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="MTSTM"/>
+    </attribute>
+    <attribute id="MTEDT" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="MTEDT"/>
+    </attribute>
+    <attribute id="MTETM" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="MTETM"/>
+    </attribute>
+    <attribute id="ATTFP" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="ATTFP"/>
+    </attribute>
+  
+    <attribute id="SUBDT" order="10">
+  
+      <keyMapping columnObjectName="Script_View" columnName="SUBDT"/>
+  
+    </attribute>
+    <attribute id="SUBTM" order="11">
+      <keyMapping columnObjectName="Script_View" columnName="SUBTM"/>
+    </attribute>
+  
+    <attribute id="CRTBY" order="12">
+      <descriptions defaultDescription="CRTBY"/>
+  
+      <keyMapping columnObjectName="Script_View" columnName="CRTBY"/>
+  
+    </attribute>
+    <attribute id="CRTDT" order="13">
+      <descriptions defaultDescription="CRTDT"/>
+      <keyMapping columnObjectName="Script_View" columnName="CRTDT"/>
+    </attribute>
+    <attribute id="METTL" order="14">
+      <keyMapping columnObjectName="Script_View" columnName="METTL"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="METID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="METID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

@@ -1,0 +1,26 @@
+/***************************** Project : ADC Meeting Module *********************************/
+/* Developer Name 			  	: Nikita K								     		    */
+/* Date      					: 09/12/2025												*/
+/* Application Name				: common        		                                    */
+/* Procedure Name 				: prCreateAuditLog.hdbprocedure	                            */
+/********************************************************************************************/
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateAuditLog" ( 
+    
+    IN  ENTTY   NVARCHAR(100),     -- Entity
+    IN  FKYID   NVARCHAR(100),     -- Foreign key id
+    IN  SVNAM   NVARCHAR(100),     -- Service Name
+    IN  VIEW    NVARCHAR(50),      -- View
+    IN  PAYLD   CLOB               -- Payload
+    
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA ARBDR
+   AS
+BEGIN
+   
+        INSERT INTO "ARBDR"."MTG_T_ADLOG"(ENTTY,FKYID,SVNAM,VIEW,PAYLD,ISDEL,CRTBY,CRTDT,CRTTM)
+        VALUES(ENTTY,FKYID,SVNAM,VIEW,PAYLD,'0',SESSION_USER,CURRENT_DATE,CURRENT_TIME);
+   
+END

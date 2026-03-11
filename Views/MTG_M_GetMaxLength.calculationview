@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_M_GetMaxLength" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="RSM_M_GetMaxLength"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="COLUMN_NAME" datatype="NVARCHAR" length="100"/>
+    
+      <viewAttribute id="DATA_TYPE_NAME" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="TABLE_NAME" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="MAXNAME" datatype="NVARCHAR" length="100"/>
+      <viewAttribute id="LENGTH" datatype="INTEGER"/>
+      <viewAttribute id="PLACEHOLDER" datatype="NVARCHAR" length="200"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+    SELECT (CASE WHEN COLUMN_NAME LIKE 'CSTM%' THEN SUBSTRING(TABLE_NAME,7,11) || '_' || COLUMN_NAME ELSE COLUMN_NAME END) AS COLUMN_NAME,
+        DATA_TYPE_NAME, TABLE_NAME, COLUMN_NAME || '_'|| 'Max' MAXNAME, LENGTH, 'Maximum character limit is ' || LENGTH AS PLACEHOLDER
+    FROM TABLE_COLUMNS 
+    WHERE SCHEMA_NAME = 'ARBDR' AND TABLE_NAME LIKE 'MTG_T%' AND DATA_TYPE_NAME IN ('NVARCHAR','CLOB') 
+        AND COLUMN_NAME NOT IN ('ISDEL','CRTBY','CRTDT','CRTTM','CHNBY','CHNDT','CHNTM') 
+        AND TABLE_NAME NOT IN ('MTG_T_EVNSM','MTG_T_ERLOG'); 
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="COLUMN_NAME" order="1" semanticType="empty">
+      <descriptions defaultDescription="COL"/>
+      <keyMapping columnObjectName="Script_View" columnName="COLUMN_NAME"/>
+    </attribute>
+    <attribute id="DATA_TYPE_NAME" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="DATA_TYPE_NAME"/>
+    </attribute>
+    <attribute id="TABLE_NAME" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="TABLE_NAME"/>
+    </attribute>
+    <attribute id="MAXNAME" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="MAXNAME"/>
+    </attribute>
+    <attribute id="LENGTH" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="LENGTH"/>
+    </attribute>
+    <attribute id="PLACEHOLDER" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="PLACEHOLDER"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

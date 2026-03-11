@@ -1,0 +1,19 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	: Rutik Mandlik								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prUpdateCorrectiveActionOverdue.hdbprocedure	            */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prUpdateCorrectiveActionOverdue" ( )
+    LANGUAGE SQLSCRIPT 
+    SQL SECURITY INVOKER 
+    DEFAULT SCHEMA "ARBDR"
+    AS
+BEGIN
+   
+    -- Update Corrective Action Table
+    UPDATE "ARBDR"."MTG_T_CACTN" 
+    SET STATS = 28, CHNDT = CURRENT_DATE, CHNTM = CURRENT_TIME, CHNBY = SESSION_USER 
+    WHERE ISDEL = '0' AND DUEDT < CURRENT_DATE  AND STATS != 29 ;
+   
+END

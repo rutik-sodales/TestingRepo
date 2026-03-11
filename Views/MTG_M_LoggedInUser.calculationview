@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="RSM_M_EmployeeInfo" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="INC_M_EmployeeInfo"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="EMPID" datatype="NVARCHAR" length="30"/>
+    
+      <viewAttribute id="EMPNM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="EMAIL" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="MGRID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="MGRNM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="USRID" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="DEPTC" datatype="NVARCHAR" length="10"/>
+      <viewAttribute id="DEPNM" datatype="NVARCHAR" length="200"/>
+      <viewAttribute id="JOBTL" datatype="NVARCHAR" length="100"/>
+    
+      <viewAttribute id="LOCTN" datatype="NVARCHAR" length="30"/>
+    
+      <viewAttribute id="LMSFL" datatype="NVARCHAR" length="30"/>
+    
+      <viewAttribute id="USRRL" datatype="NVARCHAR" length="30"/>
+      <viewAttribute id="ROLEID" datatype="SMALLINT"/>
+      <viewAttribute id="EMIFD" datatype="BIGINT"/>
+    
+      <viewAttribute id="DEFAULT_INV" datatype="INTEGER"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+ 
+       SELECT TOP 1 T.EMPID, T.EMPNM, T.EMAIL, T.MGRID, T.MGRNM, T.USRID, T.DEPTC, T.DEPNM,
+              T.JOBTL,  
+             T.LOCTN, T.LMSFL, T1.USRRL, T1.ROLEID, 0 EMIFD,T.DEFAULT_INV  
+        FROM (    
+                SELECT EMP.EMPID, EMP.EMPNM, EMP.EMAIL, EMP.MGRID, EMP1.EMPNM MGRNM, EMP.USRID, 
+                     EMP.JOBTL, EMP.DEPTC, EMP.DEPNM, EMP.LOCTN, EMP.LMSFL ,
+                    CASE WHEN (EMP.EMPID = INV.EMPID  AND INV.ISDEL = '0') THEN 1 ELSE 0 END AS DEFAULT_INV
+                FROM &quot;ARBDR&quot;.&quot;M_EMPDT&quot; EMP
+                LEFT JOIN &quot;ARBDR&quot;.&quot;M_EMPDT&quot; EMP1 ON EMP1.EMPID = EMP.MGRID AND EMP1.ISDEL = '0' AND EMP1.ISACT = 't'
+                LEFT JOIN &quot;ARBDR&quot;.&quot;M_INVDF&quot;  INV  ON EMP.EMPID = INV.EMPID  AND INV.ISDEL = '0'   
+                WHERE LOWER(EMP.USRID) = LOWER( SESSION_USER ) AND EMP.ISDEL='0' AND EMP.ISACT = 't'  
+                       
+            ) T
+         
+        LEFT JOIN (  
+            select USRID, 'Directors' AS USRRL, 3 AS ROLEID from &quot;ARBDR&quot;.&quot;M_RLDIR&quot; WHERE  ISDEL = '0' AND STATU = '0'     
+            UNION   
+            select USRID, 'Employee' AS USRRL, 1 AS ROLEID from &quot;ARBDR&quot;.&quot;M_RLEMP&quot; WHERE  ISDEL = '0' AND STATU = '0'    
+            UNION   
+            select USRID, 'Leadership' AS USRRL, 4 AS ROLEID from &quot;ARBDR&quot;.&quot;M_RLEXT&quot; WHERE  ISDEL = '0' AND STATU = '0'     
+            UNION   
+            select USRID, 'Manager' AS USRRL, 2 AS ROLEID from &quot;ARBDR&quot;.&quot;M_RLMGR&quot; WHERE  ISDEL = '0' AND STATU = '0'   
+           
+        ) T1 ON LOWER(T1.USRID) = LOWER(T.EMPID)  ; 
+  
+END /********* End Procedure Script ************/       </definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="EMPID" order="1" semanticType="empty">
+      <descriptions defaultDescription="COL"/>
+      <keyMapping columnObjectName="Script_View" columnName="EMPID"/>
+    </attribute>
+    <attribute id="EMPNM" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="EMPNM"/>
+    </attribute>
+    <attribute id="EMAIL" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="EMAIL"/>
+    </attribute>
+    <attribute id="MGRID" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="MGRID"/>
+    </attribute>
+    <attribute id="MGRNM" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="MGRNM"/>
+    </attribute>
+    <attribute id="USRID" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="USRID"/>
+    </attribute>
+    <attribute id="DEPTC" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="DEPTC"/>
+    </attribute>
+    <attribute id="DEPNM" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="DEPNM"/>
+    </attribute>
+    <attribute id="JOBTL" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="JOBTL"/>
+    </attribute>
+  
+    <attribute id="LOCTN" order="10">
+  
+      <keyMapping columnObjectName="Script_View" columnName="LOCTN"/>
+  
+    </attribute>
+  
+    <attribute id="LMSFL" order="11">
+  
+      <keyMapping columnObjectName="Script_View" columnName="LMSFL"/>
+  
+    </attribute>
+  
+    <attribute id="USRRL" order="12">
+  
+      <keyMapping columnObjectName="Script_View" columnName="USRRL"/>
+  
+    </attribute>
+    <attribute id="ROLEID" order="13">
+      <keyMapping columnObjectName="Script_View" columnName="ROLEID"/>
+    </attribute>
+    <attribute id="EMIFD" order="14">
+      <keyMapping columnObjectName="Script_View" columnName="EMIFD"/>
+    </attribute>
+  
+    <attribute id="DEFAULT_INV" order="15">
+  
+      <keyMapping columnObjectName="Script_View" columnName="DEFAULT_INV"/>
+  
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

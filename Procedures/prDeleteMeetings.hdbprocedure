@@ -1,0 +1,27 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	:  Nikita K					     		            */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: Meeting        		                                    */
+/* Procedure Name 				: prDeleteMeetings.hdbprocedure	                            */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prDeleteMeetings" ( 
+
+   IN METID     INTEGER,            -- MEETING ID 
+   IN ISDEL     NVARCHAR(1),        -- IS DELETED
+   IN TMPDL     NVARCHAR(1),        -- TEMP DELETE FLAG
+   IN REASON    NVARCHAR(5000)      -- REASON GIVEN BY USER.'
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+   --READS SQL DATA 
+   AS
+BEGIN
+
+    -- UPDATE DATA INTO TABLE 
+    UPDATE "ARBDR"."MTG_T_METDT" SET 
+        ISDEL=:ISDEL, TMPDL=:TMPDL, REASON=:REASON,
+        CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME
+    WHERE METID=:METID AND ISDEL='0';
+
+END 

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Privilege:analyticPrivilege xmlns:Privilege="http://www.sap.com/ndb/BiModelPrivilege.ecore" id="ARBDR_MTG_Leadership" privilegeType="ANALYTIC_PRIVILEGE" schemaVersion="1.1">
+<descriptions defaultDescription="ARBDR_MTG_Leadership"/>
+<securedModels>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_Clob</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_EmployeeInfo</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_GetEncryptionKey</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_GetMaxLength</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_GroupData</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_LocationDetails</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_LoggedInUser</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_MasterDataList</modelUri>
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_RolewisePath</modelUri>
+
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_Attachment</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_Attendees</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_CorrectiveAction</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_LandingPage</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_LoadDraft</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_MeetingAttachment</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_MeetingDetails</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_MeetingNotesSendTo</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_MeetingNotesTab</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_STRIVEData</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_Subsequent</modelUri>
+
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_StriveReprtINCRisk</modelUri>
+
+  <modelUri>/ARBDR.MTG.Views/calculationviews/MTG_M_ChairmenList</modelUri>
+
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_EmailSummary</modelUri>
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_EventSummary</modelUri>
+
+  <modelUri>/ARBDR.MTG.Leadership.Views/calculationviews/MTG_LDR_Attachmentsummary</modelUri>
+</securedModels>
+</Privilege:analyticPrivilege>

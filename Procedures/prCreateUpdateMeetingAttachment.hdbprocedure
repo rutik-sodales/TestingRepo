@@ -1,0 +1,53 @@
+/***************************** Project : ADC Meeting ****************************************/
+/* Developer Name 			  	: Rutik Mandlik								     		    */
+/* Date      					: 01/01/2026												*/
+/* Application Name				: common        		                                    */
+/* Procedure Name 				: prCreateUpdateMeetingAttachment.hdbprocedure	            */
+/********************************************************************************************/
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateUpdateMeetingAttachment" ( 
+    IN  MATID	INTEGER,         -- Meeting Attachment ID( Primary Key )',
+    IN  METID	INTEGER,         -- Meeting ID(Foreign Key)',
+    IN  TITLE	NVARCHAR(250),   -- File Title',
+    IN  UPDBY	NVARCHAR(30),    -- Updated By',
+    IN  UPDDT	DATE,            -- Updated Date',
+    IN  DESC	NVARCHAR(500),   -- Description ',
+    IN  SUBDT	DATE,            -- Submit date (Browser )',
+    IN  SUBTM	TIME,            -- Submit time (Browser )',
+    IN  ATTYP   NVARCHAR(30),    -- Attachment Type
+   OUT  OMATID  INTEGER          -- Out Meeting Attachment ID
+)
+   LANGUAGE SQLSCRIPT
+   SQL SECURITY INVOKER
+   DEFAULT SCHEMA "ARBDR"
+AS
+BEGIN
+   
+    IF :MATID = 0 THEN
+
+        DECLARE COLUMN_ID INTEGER;
+        DECLARE QU NVARCHAR(150);
+        DECLARE SEQ NVARCHAR(100);
+
+        -- Insert into table
+        INSERT INTO "ARBDR"."MTG_T_MATCH"
+            ( METID, TITLE, UPDBY, UPDDT, DESC, SUBDT, SUBTM, ISDEL, CRTBY, CRTDT, CRTTM, ATTYP )
+        VALUES 
+            ( METID, TITLE, UPDBY, UPDDT, DESC, SUBDT, SUBTM, 0, SESSION_USER, CURRENT_DATE, CURRENT_TIME, ATTYP ); 
+
+        -- Get sequence name for OMATID
+        SELECT '"_SYS_SEQUENCE_' || COLUMN_ID || '_#0_#"'
+            INTO SEQ FROM TABLE_COLUMNS WHERE TABLE_NAME = 'MTG_T_MATCH' AND SCHEMA_NAME = 'ARBDR' AND COLUMN_NAME = 'MATID';
+            QU := 'SELECT ' || SEQ || '.CURRVAL FROM DUMMY';
+        EXECUTE IMMEDIATE QU INTO OMATID;
+
+    ELSE
+        -- Update the existing record
+        UPDATE "ARBDR"."MTG_T_MATCH" 
+        SET METID=:METID, TITLE=:TITLE, UPDBY=:UPDBY, UPDDT=:UPDDT, DESC=:DESC,
+            CHNBY=SESSION_USER, CHNDT=CURRENT_DATE, CHNTM=CURRENT_TIME, ATTYP=:ATTYP
+        WHERE MATID = :MATID AND ISDEL = '0';
+        
+        OMATID:=:MATID;
+
+    END IF;
+END

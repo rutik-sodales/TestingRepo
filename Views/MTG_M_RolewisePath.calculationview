@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_M_RolewisePath" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="INC_M_RolewisePath"/>
+<localVariables>
+  <variable id="INRGUID" parameter="true">
+    <variableProperties datatype="NVARCHAR" length="20">
+      <valueDomain type="empty"/>
+      <selection multiLine="false" type="SingleValue"/>
+    </variableProperties>
+  </variable>
+</localVariables>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="RLPID" datatype="INTEGER"/>
+      <viewAttribute id="ROLPH" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="RGUID" datatype="NVARCHAR" length="20"/>
+      <viewAttribute id="ROLID" datatype="INTEGER"/>
+    
+      <viewAttribute id="ROLNM" datatype="NVARCHAR" length="100"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <localVariable>#INRGUID</localVariable>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out =  SELECT RLPID,ROLPH,RGUID,ROLID,ROLNM
+              FROM &quot;ARBDR&quot;.&quot;MTG_M_ROLPH&quot;
+              WHERE RGUID=:INRGUID AND ISDEL='0'; 
+
+END /********* End Procedure Script ************/     </definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="RLPID" order="1" semanticType="empty">
+      <descriptions defaultDescription="COL"/>
+      <keyMapping columnObjectName="Script_View" columnName="RLPID"/>
+    </attribute>
+    <attribute id="ROLPH" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="ROLPH"/>
+    </attribute>
+    <attribute id="RGUID" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="RGUID"/>
+    </attribute>
+    <attribute id="ROLID" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="ROLID"/>
+    </attribute>
+  
+    <attribute id="ROLNM" order="5">
+  
+      <keyMapping columnObjectName="Script_View" columnName="ROLNM"/>
+  
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

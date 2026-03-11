@@ -1,0 +1,39 @@
+
+/************************************* Project : ADC - Meeting ******************************************/
+/* Developer Name 			  	: Rutik Mandlik     										            */
+/* Date      					: 11/12/2025	                                                        */
+/* Application Name             : common                                                               */
+/* Procedure Name 				: prCreateEmailSummary.hdbprocedure			                            */
+/********************************************************************************************************/  
+
+PROCEDURE "ARBDR"."ARBDR.MTG.Procedures::prCreateEmailSummary" ( 
+    
+    IN TO        NVARCHAR(5000),     -- Send To', 
+    IN CC        NVARCHAR(5000),     -- CC', 
+    IN SEQID     INTEGER,            -- Email Template Sequence ID',
+    IN SUBJT     NVARCHAR(1000),     -- Subject', 
+    IN EMLBD     CLOB ,              -- Email Body', 
+    IN APPNM     NVARCHAR(200),      -- Application name', 
+    IN SRVNM     NVARCHAR(50),       -- Service Name', 
+    IN STATS     NVARCHAR(20),       -- Status- ACTIVCE INACTIVE', 
+    IN ERRMSG    CLOB ,              -- Error message', 
+    IN REFID     BIGINT              -- Reference case id: FOREIGN KEY', 
+    
+)
+
+LANGUAGE SQLSCRIPT
+SQL SECURITY INVOKER
+DEFAULT SCHEMA ARBDR
+AS
+BEGIN
+    
+    -- Insert Data Into Email Log Table
+    INSERT INTO "ARBDR"."MTG_T_EMLOG" 
+    (TO, CC, SEQID, SUBJT, EMLBD, APPNM, SRVNM, STATS, ERRMSG, REFID, ISDEL, CRTBY, CRTDT, CRTTM ) 
+    VALUES
+    (TO, CC, SEQID, SUBJT, EMLBD, APPNM, SRVNM, STATS, ERRMSG, REFID, '0', SESSION_USER, CURRENT_DATE, CURRENT_TIME );
+
+END
+
+
+

@@ -1,0 +1,12 @@
+{
+    "description": "STRIVE Notification - Pending Corrective Action - One week before due date 4AM riyadh ",
+    "action": "ARBDR.MTG.EmailBuilder.Library:CorrectiveActionOneWeekbeforeOverdue.xsjs::handleGet",
+    "schedules": [
+       {
+          "description": "STRIVE Notification - Pending Corrective Action - One week before due date",
+          "xscron": "* * * * 01 00 00",
+          "parameter": {
+             }
+       } 
+    ]  
+}

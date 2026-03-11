@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="MTG_MGR_Attachment" applyPrivilegeType="ANALYTIC_PRIVILEGE" dataCategory="DEFAULT" schemaVersion="2.3" defaultClient="$$client$$" visibility="internal" calculationScenarioType="SCRIPT_BASED" scriptParametersCaseSensitive="true" enforceSqlExecution="false">
+<descriptions defaultDescription="MTG_DIR_Attachment"/>
+<localVariables/>
+<variableMappings/>
+<dataSources/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:SqlScriptView" id="Script_View">
+    <viewAttributes>
+      <viewAttribute id="ATTID" datatype="INTEGER"/>
+    
+      <viewAttribute id="MATID" datatype="INTEGER"/>
+      <viewAttribute id="METID" datatype="INTEGER"/>
+      <viewAttribute id="CSUMID" datatype="INTEGER"/>
+      <viewAttribute id="DSUMID" datatype="INTEGER"/>
+      <viewAttribute id="ATTNM" datatype="NVARCHAR" length="250"/>
+      <viewAttribute id="OBJID" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="TABNM" datatype="NVARCHAR" length="50"/>
+      <viewAttribute id="CRTBY" datatype="NVARCHAR" length="30"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <definition>/********* Begin Procedure Script ************/ 
+BEGIN 
+   var_out = 
+        SELECT ATTID, MATID, METID, CSUMID, DSUMID, ATTNM, OBJID, TABNM, CRTBY
+        FROM &quot;ARBDR&quot;.&quot;MTG_T_ATACH&quot; WHERE ISDEL = '0';
+
+END /********* End Procedure Script ************/</definition>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Script_View">
+  <attributes>
+    <attribute id="MATID" order="2">
+      <keyMapping columnObjectName="Script_View" columnName="MATID"/>
+    </attribute>
+    <attribute id="METID" order="3">
+      <keyMapping columnObjectName="Script_View" columnName="METID"/>
+    </attribute>
+    <attribute id="CSUMID" order="4">
+      <keyMapping columnObjectName="Script_View" columnName="CSUMID"/>
+    </attribute>
+    <attribute id="DSUMID" order="5">
+      <keyMapping columnObjectName="Script_View" columnName="DSUMID"/>
+    </attribute>
+    <attribute id="ATTNM" order="6">
+      <keyMapping columnObjectName="Script_View" columnName="ATTNM"/>
+    </attribute>
+    <attribute id="OBJID" order="7">
+      <keyMapping columnObjectName="Script_View" columnName="OBJID"/>
+    </attribute>
+    <attribute id="TABNM" order="8">
+      <keyMapping columnObjectName="Script_View" columnName="TABNM"/>
+    </attribute>
+    <attribute id="CRTBY" order="9">
+      <keyMapping columnObjectName="Script_View" columnName="CRTBY"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="ATTID" order="1" aggregationType="count" measureType="simple">
+      <descriptions defaultDescription="COL"/>
+      <measureMapping columnObjectName="Script_View" columnName="ATTID"/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>
